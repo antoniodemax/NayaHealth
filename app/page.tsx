@@ -13,20 +13,11 @@ import { WelcomeToast } from "@/components/welcome-toast";
 import { readViewer } from "@/lib/access";
 import { homeFor } from "@/lib/policy";
 
-// Signed-in staff can still read the landing page (the logo always leads here), with a way back to work.
-async function SignedInRedirect() {
+// A signed-in visitor with no dashboard yet gets the welcome toast; the header carries the way back to work.
+async function SignedInWelcome() {
   const viewer = await readViewer();
-  if (!viewer) return null;
-  const home = homeFor(viewer.role);
-  if (!home) return <WelcomeToast />;
-  return (
-    <Link
-      href={home}
-      className="fixed right-4 bottom-4 z-30 inline-flex min-h-11 items-center gap-2 rounded-full bg-accent px-5 font-bold text-accent-ink shadow-[var(--shadow-brand)]"
-    >
-      Open my dashboard <span aria-hidden>→</span>
-    </Link>
-  );
+  if (!viewer || homeFor(viewer.role)) return null;
+  return <WelcomeToast />;
 }
 
 const WHO_MOVES: Record<(typeof MAIN_STEPS)[number], string> = {
@@ -122,7 +113,7 @@ export default function Home({ searchParams }: PageProps<"/">) {
   return (
     <>
       <Suspense>
-        <SignedInRedirect />
+        <SignedInWelcome />
       </Suspense>
 
       <SiteHeader />

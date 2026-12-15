@@ -1,5 +1,6 @@
 "use client";
 
+import { useAuth } from "@clerk/nextjs";
 import { ArrowUpRight, LogIn, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
@@ -20,6 +21,8 @@ export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const menu = useRef<HTMLDialogElement>(null);
+  // Clerk hides its sign-in form from a signed-in visitor, so "Sign in" would lead nowhere; /dashboard sends each role home.
+  const { isSignedIn } = useAuth();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -61,14 +64,23 @@ export function SiteHeader() {
         </nav>
 
         <div className="hidden items-center gap-2 justify-self-end md:flex">
-          <Link href="/sign-in" className={SIGN_IN}>
-            <LogIn aria-hidden className="size-5" />
-            Sign in
-          </Link>
-          <Link href="/demo" className={`${DEMO} hidden lg:inline-flex`}>
-            Try the demo
-            <ArrowUpRight aria-hidden className="size-5" />
-          </Link>
+          {isSignedIn ? (
+            <Link href="/dashboard" className={`${DEMO} inline-flex`}>
+              Open my dashboard
+              <ArrowUpRight aria-hidden className="size-5" />
+            </Link>
+          ) : (
+            <>
+              <Link href="/sign-in" className={SIGN_IN}>
+                <LogIn aria-hidden className="size-5" />
+                Sign in
+              </Link>
+              <Link href="/demo" className={`${DEMO} hidden lg:inline-flex`}>
+                Try the demo
+                <ArrowUpRight aria-hidden className="size-5" />
+              </Link>
+            </>
+          )}
         </div>
 
         <button
@@ -115,10 +127,16 @@ export function SiteHeader() {
           </ul>
           <div className="mt-8 grid gap-3">
             <Link href="/demo" onClick={() => setOpen(false)} className={`${DEMO} inline-flex min-h-12 text-lg`}>Try the demo</Link>
-            <Link href="/sign-in" onClick={() => setOpen(false)} className={`${SIGN_IN} min-h-12 text-lg`}>
-              <LogIn aria-hidden className="size-5" />
-              Sign in
-            </Link>
+            {isSignedIn ? (
+              <Link href="/dashboard" onClick={() => setOpen(false)} className={`${SIGN_IN} min-h-12 text-lg`}>
+                Open my dashboard
+              </Link>
+            ) : (
+              <Link href="/sign-in" onClick={() => setOpen(false)} className={`${SIGN_IN} min-h-12 text-lg`}>
+                <LogIn aria-hidden className="size-5" />
+                Sign in
+              </Link>
+            )}
           </div>
         </nav>
       </dialog>
