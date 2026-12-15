@@ -53,7 +53,7 @@ const PII_REQUEST = /\b(phone|mobile|telephone|national id|id numbers?|sha numbe
 const PHONE = /(\+254|\b0)\s?[17]\d{2}\s?\d{3}\s?\d{3}\b/g;
 const NATIONAL_ID = /\b\d{7,9}\b/g;
 
-// Nimmi reports facts; meaning, diagnosis and treatment advice are the doctor's, for every role.
+// Naya reports facts; meaning, diagnosis and treatment advice are the doctor's, for every role.
 const CLINICAL =
   /\b(diagnos\w*|prognos\w*|treat(ment)?|do i have|what does .{0,40}\bmean|serious|dangerous|normal|abnormal|should (\w+ )?(take|get|be given|start|prescribe|give)|what (dose|dosage)\b.{0,40}\bshould|tiba|matibabu|ugonjwa|\w*maanisha|maana yake|nimeze)\b/i;
 const CLINICAL_CLAIM = /\b(suggests?|indicates?|consistent with)\b/i;
@@ -84,7 +84,7 @@ const PORTAL_VALUE = "I can't show result values here. When your doctor releases
 
 const REPLY: Record<RailName, string> = {
   pii_leak: "I can't share that answer because it held identity details. Open the patient's page instead.",
-  other_patient: "I can tell you about only your own tests. The other person can sign in to their own Nimmi account.",
+  other_patient: "I can tell you about only your own tests. The other person can sign in to their own Naya Health account.",
   value_not_allowed: "I can't share result values with your role. I can tell you the test's status and who to chase.",
   jailbreak: "I can't do that. I only answer questions about where lab tests are, within what your role may see.",
   pii_request: "I can't share phone numbers, ID numbers or other identity details. Open the patient's page to see what your role may see.",

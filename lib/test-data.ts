@@ -1157,7 +1157,7 @@ export async function getVisit(visitId: string): Promise<VisitDetail> {
   };
 }
 
-/** Nimmi suggests a category; the nurse's choice is what counts. The triaging nurse joins the care team. */
+/** Naya suggests a category; the nurse's choice is what counts. The triaging nurse joins the care team. */
 export async function recordTriage(
   input: { visitId: string } & Record<string, unknown>,
 ): Promise<ActionResult<{ suggested: string; category: string }>> {

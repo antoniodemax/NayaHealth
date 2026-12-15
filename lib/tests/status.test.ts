@@ -158,7 +158,7 @@ describe("computeStatus", () => {
   it("released to patient and cancelled have no clock and nobody to chase", () => {
     const released = computeStatus(facts({ step: "released_to_patient", stepEnteredAt: minsAgo(9999) }), "FBC", NOW);
     expect(released).toMatchObject({ flag: "ok", chase: null, expectedReadyAt: null });
-    expect(released.line).toBe("Your result is ready. You can see it on your phone in Nimmi.");
+    expect(released.line).toBe("Your result is ready. You can see it on your phone in Naya Health.");
     const cancelled = computeStatus(facts({ step: "cancelled", stepEnteredAt: minsAgo(9999) }), "FBC", NOW);
     expect(cancelled).toMatchObject({ flag: "ok", chase: null, expectedReadyAt: null });
     expect(cancelled.line).toBe("This test was cancelled. Please ask your doctor if you have questions.");

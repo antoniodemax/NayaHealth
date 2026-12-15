@@ -17,7 +17,7 @@ export default function OnboardingPage() {
   return (
     <main id="main" className="flex flex-1 justify-center px-4 py-10 sm:py-16">
       <div className="w-full max-w-lg">
-        <p className="font-bold text-accent">Nimmi for Guru Nanak Hospital</p>
+        <p className="font-bold text-accent">Naya Health for your hospital</p>
         <Suspense fallback={<PageSkeleton />}>
           <Gate />
         </Suspense>

@@ -4,63 +4,45 @@
 :root {
   color-scheme: light dark;
 
-  /* Guru Nanak Hospital brand tokens (founder-supplied; approximations until official guidelines arrive). */
-  --gnh-brand-blue: #1237d4;
-  --gnh-brand-blue-strong: #092ab8;
-  --gnh-brand-blue-light: #2d68f5;
-  --gnh-brand-yellow: #ffcc00;
-  --gnh-background: #f7f9fc;
-  --gnh-surface: #ffffff;
-  --gnh-surface-muted: #eff4fa;
-  --gnh-border: #dce4ef;
-  --gnh-text: #172033;
-  --gnh-text-secondary: #526176;
-  --gnh-success: #16845b;
-  --gnh-success-bg: #e8f6ef;
-  --gnh-warning-bg: #fff7e5;
-  --gnh-danger: #c62828;
-  --gnh-danger-bg: #fdecec;
-  --gnh-info-bg: #eaf2ff;
-  --gnh-brand-gradient: linear-gradient(135deg, var(--gnh-brand-blue), var(--gnh-brand-blue-light));
-  --gnh-shadow-brand: 0 8px 24px rgb(18 55 212 / 0.12);
+  /* Naya Health's own palette (D82). Co-branding with the hospital is by name, not by colour. */
+  --brand: #097480;
+  --brand-strong: #075c66;
+  /* Too pale for white text: only for gradient ends and marks that carry no text. */
+  --brand-light: #19b9c9;
+  /* Deep teal: the footer band. Lifted in dark so it still reads against the page. */
+  --brand-deep: light-dark(#06262c, #0f4a55);
+  --brand-gradient: linear-gradient(135deg, var(--brand), var(--brand-light));
+  /* Landing accent: the red of a capsule or a blood sample. Fills under white only, never text on the page, so it can't be read as an error. */
+  --vital: #d62839;
+  --vital-strong: #b81f2f;
+  --shadow-brand: 0 8px 24px rgb(9 116 128 / 0.14);
 
-  --brand-blue: var(--gnh-brand-blue);
-  --brand-gold: var(--gnh-brand-yellow);
-  --brand-navy: var(--gnh-brand-blue-strong);
+  --surface: light-dark(#f5f9fa, #081417);
+  --surface-raised: light-dark(#ffffff, #0f2026);
+  --surface-sunken: light-dark(#e9f1f3, #050d10);
+  --ink: light-dark(#10222a, #f2fafb);
+  --muted: light-dark(#4a5f66, #a3b8be);
+  --line: light-dark(#d8e4e7, #1f363d);
+  --line-strong: light-dark(#6b8088, #5f7c85);
 
-  --surface: light-dark(var(--gnh-background), #0b1226);
-  --surface-raised: light-dark(var(--gnh-surface), #121b36);
-  --surface-sunken: light-dark(var(--gnh-surface-muted), #080d1c);
-  --ink: light-dark(var(--gnh-text), #f5f8ff);
-  /* Supplied --gnh-text-muted (#718096) is 4.0:1 on white, below AA; secondary text is used instead. */
-  --muted: light-dark(var(--gnh-text-secondary), #a9b4c8);
-  --line: light-dark(var(--gnh-border), #24304d);
-  --line-strong: light-dark(#718096, #6b7894);
-
-  --accent: light-dark(var(--gnh-brand-blue), #8fa6ff);
-  --accent-strong: light-dark(var(--gnh-brand-blue-strong), #b3c2ff);
-  --accent-ink: light-dark(#ffffff, #0b1226);
-  --accent-soft: light-dark(var(--gnh-info-bg), #1a2a66);
+  --accent: light-dark(var(--brand), #5fd6e3);
+  --accent-strong: light-dark(var(--brand-strong), #9be8f0);
+  --accent-ink: light-dark(#ffffff, #081417);
+  --accent-soft: light-dark(#e0f6f8, #0f3a42);
 
   --step-done: var(--accent);
   /* Yellow is 1.5:1 on white, so it is only ever a fill with an ink edge or ink text. */
-  --step-current: var(--gnh-brand-yellow);
-  --step-todo: light-dark(#718096, #6b7894);
+  --step-current: #ffcc00;
+  --step-todo: light-dark(#6b8088, #5f7c85);
 
-  /* Supplied --gnh-warning (#b7791f) is 3.4:1 as text; darkened for text on its own background. */
   --old: light-dark(#9a5d00, #fdb022);
-  --old-soft: light-dark(var(--gnh-warning-bg), #3d2410);
+  --old-soft: light-dark(#fff7e5, #3d2410);
   --missing: light-dark(#6941c6, #b9a6ff);
   --missing-soft: light-dark(#f1edfb, #2a1f4d);
-  --sentback: light-dark(var(--gnh-danger), #ff8fab);
-  --sentback-soft: light-dark(var(--gnh-danger-bg), #3d1020);
-  --ok: light-dark(var(--gnh-success), #5fd3a0);
-  --ok-soft: light-dark(var(--gnh-success-bg), #0f3326);
-
-  /* Clinical red for the ECG pulse motif and small live/vital accents; never for large fills or body text. */
-  --pulse: light-dark(#d62839, #ff6b78);
-  --pulse-soft: light-dark(#fdecee, #3d1218);
-  --pulse-gradient: linear-gradient(90deg, var(--ok), var(--pulse));
+  --sentback: light-dark(#c62828, #ff8fab);
+  --sentback-soft: light-dark(#fdecec, #3d1020);
+  --ok: light-dark(#0f7a52, #5fd3a0);
+  --ok-soft: light-dark(#e8f6ef, #0f3326);
 }
 
 :root[data-theme="light"] { color-scheme: light; }
@@ -80,8 +62,6 @@
   --color-accent-strong: var(--accent-strong);
   --color-ok: var(--ok);
   --color-ok-soft: var(--ok-soft);
-  --color-pulse: var(--pulse);
-  --color-pulse-soft: var(--pulse-soft);
   --color-step-done: var(--step-done);
   --color-step-current: var(--step-current);
   --color-step-todo: var(--step-todo);
@@ -91,9 +71,19 @@
   --color-missing-soft: var(--missing-soft);
   --color-sentback: var(--sentback);
   --color-sentback-soft: var(--sentback-soft);
-  --color-brand-blue: var(--brand-blue);
-  --color-brand-gold: var(--brand-gold);
-  --color-brand-navy: var(--brand-navy);
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-deep: var(--brand-deep);
+  --color-vital: var(--vital);
+  --color-vital-strong: var(--vital-strong);
+
+  /* Landing only. Used behind motion-safe:, because the reduced-motion rule below shortens durations, which would make an infinite loop flicker rather than stop. */
+  --animate-marquee: marquee 45s linear infinite;
+  --animate-turn: turn 28s linear infinite;
+  --animate-drift: drift 7s ease-in-out infinite alternate;
+  @keyframes marquee { to { translate: -50% 0; } }
+  @keyframes turn { to { rotate: 360deg; } }
+  @keyframes drift { to { translate: 0 -10px; } }
 
   --font-sans: var(--font-atkinson), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-atkinson-mono), ui-monospace, monospace;
@@ -117,17 +107,17 @@ html { scrollbar-color: var(--line-strong) transparent; }
 /* Patient bottom tab bar sits over the page on phones; keep content clear of it. */
 @media (max-width: 767px) {
   body:has(#tabbar) main { padding-bottom: 9rem; }
-  body:has(#tabbar) [role="group"][aria-label="Ask Nimmi"] { bottom: calc(5rem + env(safe-area-inset-bottom)); }
+  body:has(#tabbar) [role="group"][aria-label="Ask Naya"] { bottom: calc(5rem + env(safe-area-inset-bottom)); }
 }
 
-dialog::backdrop { background: rgb(9 42 184 / 0.35); }
+dialog::backdrop { background: rgb(6 38 44 / 0.45); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
 
-/* D74: a field Nimmi filled by voice, until the clinician edits it. Yellow is a fill with an ink edge (D52). */
+/* D74: a field Naya filled by voice, until the clinician edits it. Yellow is a fill with an ink edge (D52). */
 [data-voice-filled] {
   border-color: var(--ink);
-  box-shadow: 0 0 0 3px var(--brand-gold);
+  box-shadow: 0 0 0 3px var(--step-current);
 }

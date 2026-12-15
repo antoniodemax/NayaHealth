@@ -159,7 +159,7 @@ export type MyAccess = { grants: AccessGrantView[]; views: RecordView[] };
 
 export type StaffMember = { userId: string; name: string; role: Role };
 
-/** Where the patient is in their latest visit (the nurse's stepper; also for Ask Nimmi's family update). Status only, no values. */
+/** Where the patient is in their latest visit (the nurse's stepper; also for Ask Naya's family update). Status only, no values. */
 export type VisitJourney = {
   visitId: string;
   stage: VisitStage;

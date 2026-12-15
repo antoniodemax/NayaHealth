@@ -8,7 +8,7 @@ export function HomeLink({ children, className = "", onNavigate }: { children: R
   return (
     <Link
       href="/"
-      aria-label="Nimmi, home"
+      aria-label="Naya Health, home"
       className={`inline-flex min-h-11 items-center rounded-md ${className}`}
       onClick={(e) => {
         onNavigate?.();

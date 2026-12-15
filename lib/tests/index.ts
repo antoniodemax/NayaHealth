@@ -121,7 +121,7 @@ const RULES: Record<TestStep, StepRule> = {
     clock: noClock,
     clockStart: fromStepEntry,
     chase: null,
-    line: () => "Your result is ready. You can see it on your phone in Nimmi.",
+    line: () => "Your result is ready. You can see it on your phone in Naya Health.",
   },
   cancelled: {
     clock: noClock,

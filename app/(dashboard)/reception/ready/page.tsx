@@ -5,7 +5,7 @@ export default function ReadyForPatient() {
   return (
     <>
       <ListHeader title="Ready for patient">
-        Released in the last 7 days. Tell the patient: &ldquo;Your result is ready. You can see it on your phone in Nimmi.&rdquo;
+        Released in the last 7 days. Tell the patient: &ldquo;Your result is ready. You can see it on your phone in Naya Health.&rdquo;
       </ListHeader>
       <TestRows
         caption="Results the patient can see, newest first"

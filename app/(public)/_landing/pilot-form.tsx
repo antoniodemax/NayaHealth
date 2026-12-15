@@ -1,6 +1,6 @@
 "use client";
 
-import { CircleCheck, Send } from "lucide-react";
+import { CircleAlert, CircleCheck, Send } from "lucide-react";
 import { useActionState } from "react";
 import type { PilotState } from "@/lib/pilot-request";
 import { requestPilot } from "./pilot-action";
@@ -17,7 +17,7 @@ export function PilotForm() {
 
   if (state?.ok) {
     return (
-      <p role="status" className="flex gap-3 rounded-lg border border-ok/40 bg-ok-soft p-5 text-ink">
+      <p role="status" className="flex gap-3 rounded-2xl border border-ok/40 bg-ok-soft p-5 text-ink">
         <CircleCheck aria-hidden className="mt-0.5 size-6 shrink-0 text-ok" />
         <span>
           <strong>Thank you. We have your request.</strong> We will call {state.data.contactName} on {state.data.phone}{" "}
@@ -44,10 +44,13 @@ export function PilotForm() {
               required={f.name !== "email"}
               aria-invalid={error ? true : undefined}
               aria-describedby={error ? `pilot-${f.name}-error` : undefined}
-              className="mt-1 block min-h-12 w-full rounded-md border border-line-strong bg-raised px-3 aria-invalid:border-sentback"
+              className="mt-1 block min-h-12 w-full rounded-xl border border-line-strong bg-raised px-3 aria-invalid:border-sentback"
             />
             {error && (
-              <p id={`pilot-${f.name}-error`} className="mt-1 text-sm text-sentback">{error}</p>
+              <p id={`pilot-${f.name}-error`} className="mt-1 flex items-start gap-1.5 text-sm font-bold text-sentback">
+                <CircleAlert aria-hidden className="mt-0.5 size-4 shrink-0" />
+                {error}
+              </p>
             )}
           </div>
         );
@@ -56,7 +59,7 @@ export function PilotForm() {
         <button
           type="submit"
           disabled={pending}
-          className="inline-flex min-h-12 items-center gap-2 rounded-md bg-accent px-6 text-lg font-bold text-accent-ink hover:bg-accent-strong disabled:opacity-60"
+          className="inline-flex min-h-12 items-center gap-2 rounded-full bg-accent px-7 text-lg font-bold text-accent-ink hover:bg-accent-strong disabled:opacity-60"
         >
           <Send aria-hidden className="size-5" />
           {pending ? "Sending…" : "Request a pilot"}

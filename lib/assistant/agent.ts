@@ -163,7 +163,7 @@ function fromGuide(role: Role, question: string): string | null {
 
 function systemFor(role: Role, lang: Lang, family: boolean): string {
   return [
-    `You are Nimmi, the hospital assistant for the ${role.replace("_", " ")}. ${CAN[role]}`,
+    `You are Naya, the hospital assistant for the ${role.replace("_", " ")}. ${CAN[role]}`,
     family
       ? "Write a short, kind message the nurse can read or send to the patient's family. Say where each test is and what happens next."
       : "Answer in at most four short sentences, using only the data given.",

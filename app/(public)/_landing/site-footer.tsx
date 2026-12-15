@@ -6,12 +6,13 @@ import { HomeLink } from "@/components/home-link";
 import { FOOTER_DOTS } from "./hero-art";
 
 const REPO = "https://github.com/simpleHacker0893/Nimmi-Front-desk-outreach";
-const WRAP = "mx-auto max-w-5xl px-4 sm:px-6";
+const WRAP = "mx-auto max-w-6xl px-4 sm:px-6";
 
 const EXPLORE = [
   { href: "/#how", label: "How it works" },
   { href: "/#privacy", label: "Privacy" },
   { href: "/#roles", label: "Roles" },
+  { href: "/data-protection", label: "Data protection policy" },
   { href: "/demo", label: "Try the demo" },
 ];
 
@@ -38,7 +39,7 @@ function ExternalLink({ href, label, children }: { href: string; label: string; 
 
 export function SiteFooter() {
   return (
-  <footer className="bg-brand-navy text-white [&_:focus-visible]:outline-white" style={FOOTER_DOTS}>
+  <footer className="bg-brand-deep text-white [&_:focus-visible]:outline-white" style={FOOTER_DOTS}>
     <h2 className="sr-only">Site links</h2>
     <div className={`${WRAP} grid gap-8 py-12 md:grid-cols-[1.4fr_1fr_1fr]`}>
       <div>

@@ -1,43 +1,23 @@
 import { useId } from "react";
 
-// One SVG: a gradient tile where an ECG pulse draws the N, a yellow dot for the test's current step,
-// and the wordmark. public/nimmi-logo.svg and app/icon.svg are static copies of the tile.
+// Naya Health's mark: a medical cross carrying one heartbeat, with a red dot for a result that has arrived.
+// The component keeps its old name so its importers don't change. public/nimmi-logo.svg, app/icon.svg and the
+// pitch deck hold static copies.
 export function NimmiLogo({ onDark = false, className = "h-9 md:h-10" }: { onDark?: boolean; className?: string }) {
   const id = useId();
   return (
-    <svg viewBox="0 0 142 40" overflow="visible" role="img" aria-label="Nimmi" className={`w-auto shrink-0 ${className}`}>
-      <defs>
-        <linearGradient id={`${id}-tile`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#1237d4" />
-          <stop offset="1" stopColor="#2d68f5" />
-        </linearGradient>
-        <linearGradient id={`${id}-shine`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#fff" stopOpacity="0.28" />
-          <stop offset="0.55" stopColor="#fff" stopOpacity="0" />
-        </linearGradient>
-      </defs>
-      <rect width="40" height="40" rx="11" fill={`url(#${id}-tile)`} />
-      <rect width="40" height="40" rx="11" fill={`url(#${id}-shine)`} />
-      <rect x="0.5" y="0.5" width="39" height="39" rx="10.5" fill="none" stroke="#fff" strokeOpacity={onDark ? 0.55 : 0.18} />
-      <path
-        d="M5.5 22h4l2-4 2.5 8.5V14l12 12.5V14l2 8h6.5"
-        fill="none"
-        stroke="#fff"
-        strokeWidth="3"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <circle cx="26" cy="8.6" r="3" fill="#ffcc00" stroke="#172033" strokeWidth="1" />
-      <text
-        x="49"
-        y="29"
-        fontSize="27"
-        fontWeight="800"
-        letterSpacing="-0.8"
-        fill={onDark ? "#fff" : "var(--ink)"}
-        style={{ fontFamily: "var(--font-sans)" }}
-      >
-        Nimmi
+    <svg viewBox="0 0 206 40" overflow="visible" role="img" aria-label="Naya Health" className={`w-auto shrink-0 ${className}`}>
+      <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stopColor="#097480" />
+        <stop offset="1" stopColor="#19b9c9" />
+      </linearGradient>
+      <rect width="40" height="40" rx="12" fill={`url(#${id})`} />
+      <path d="M16 9.5a2.5 2.5 0 0 1 2.5-2.5h3A2.5 2.5 0 0 1 24 9.5V16h6.500a2.5 2.5 0 0 1 2.5 2.5v3a2.5 2.5 0 0 1-2.5 2.500H24v6.500a2.5 2.5 0 0 1-2.5 2.500h-3a2.5 2.5 0 0 1-2.5-2.5V24H9.500a2.5 2.5 0 0 1-2.5-2.5v-3A2.5 2.5 0 0 1 9.5 16H16z" fill="#fff" />
+      <path d="M9.5 20h5.500l2-3.2 3 6.4 3-6.4 2 3.200h5.5" fill="none" stroke="#097480" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="33.5" cy="7" r="3.4" fill="#d62839" stroke="#fff" strokeWidth="1.4" />
+      <text x="50" y="29" fontSize="27" letterSpacing="-0.8" style={{ fontFamily: "var(--font-sans)" }}>
+        <tspan fontWeight="800" fill={onDark ? "#fff" : "var(--ink)"}>Naya</tspan>
+        <tspan fontWeight="500" fill={onDark ? "#9be8f0" : "var(--accent)"}> Health</tspan>
       </text>
     </svg>
   );

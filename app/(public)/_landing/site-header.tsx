@@ -1,6 +1,7 @@
 "use client";
 
-import { LogIn, Menu, X } from "lucide-react";
+import { useAuth } from "@clerk/nextjs";
+import { ArrowUpRight, LogIn, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { NimmiLogo } from "@/components/nimmi-logo";
@@ -14,12 +15,14 @@ const NAV = [
 ];
 
 const SIGN_IN = "inline-flex min-h-10 whitespace-nowrap items-center justify-center gap-2 rounded-full border-2 border-accent px-4 font-bold text-accent hover:bg-accent-soft";
-const DEMO = "min-h-10 items-center whitespace-nowrap justify-center rounded-full bg-accent px-5 font-bold text-accent-ink hover:bg-accent-strong";
+const DEMO = "min-h-10 items-center gap-1.5 whitespace-nowrap justify-center rounded-full bg-accent px-5 font-bold text-accent-ink hover:bg-accent-strong";
 
 export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const menu = useRef<HTMLDialogElement>(null);
+  // Clerk hides its sign-in form from a signed-in visitor, so "Sign in" would lead nowhere; /dashboard sends each role home.
+  const { isSignedIn } = useAuth();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -40,7 +43,7 @@ export function SiteHeader() {
   return (
     <header
       className={`sticky top-0 z-20 border-b transition-[background-color,border-color,backdrop-filter] duration-200 ${
-        scrolled ? "border-line bg-raised/85 backdrop-blur-md" : "border-transparent bg-raised"
+        scrolled ? "border-line bg-surface/85 backdrop-blur-md" : "border-transparent bg-surface"
       }`}
     >
       <div className="mx-auto grid min-h-16 max-w-6xl grid-cols-[1fr_auto] items-center gap-4 px-4 sm:px-6 md:grid-cols-[1fr_auto_1fr]">
@@ -52,7 +55,7 @@ export function SiteHeader() {
           <ul className="flex items-center gap-1 lg:gap-2">
             {NAV.map((n) => (
               <li key={n.href}>
-                <a href={n.href} className="inline-flex min-h-10 items-center rounded-full px-3 text-sm font-bold whitespace-nowrap text-muted hover:bg-sunken hover:text-accent">
+                <a href={n.href} className="inline-flex min-h-10 items-center rounded-full px-3 text-sm font-bold whitespace-nowrap text-muted hover:bg-raised hover:text-ink">
                   {n.label}
                 </a>
               </li>
@@ -61,11 +64,23 @@ export function SiteHeader() {
         </nav>
 
         <div className="hidden items-center gap-2 justify-self-end md:flex">
-          <Link href="/sign-in" className={SIGN_IN}>
-            <LogIn aria-hidden className="size-5" />
-            Sign in
-          </Link>
-          <Link href="/demo" className={`${DEMO} hidden lg:inline-flex`}>Try the demo</Link>
+          {isSignedIn ? (
+            <Link href="/dashboard" className={`${DEMO} inline-flex`}>
+              Open my dashboard
+              <ArrowUpRight aria-hidden className="size-5" />
+            </Link>
+          ) : (
+            <>
+              <Link href="/sign-in" className={SIGN_IN}>
+                <LogIn aria-hidden className="size-5" />
+                Sign in
+              </Link>
+              <Link href="/demo" className={`${DEMO} hidden lg:inline-flex`}>
+                Try the demo
+                <ArrowUpRight aria-hidden className="size-5" />
+              </Link>
+            </>
+          )}
         </div>
 
         <button
@@ -112,10 +127,16 @@ export function SiteHeader() {
           </ul>
           <div className="mt-8 grid gap-3">
             <Link href="/demo" onClick={() => setOpen(false)} className={`${DEMO} inline-flex min-h-12 text-lg`}>Try the demo</Link>
-            <Link href="/sign-in" onClick={() => setOpen(false)} className={`${SIGN_IN} min-h-12 text-lg`}>
-              <LogIn aria-hidden className="size-5" />
-              Sign in
-            </Link>
+            {isSignedIn ? (
+              <Link href="/dashboard" onClick={() => setOpen(false)} className={`${SIGN_IN} min-h-12 text-lg`}>
+                Open my dashboard
+              </Link>
+            ) : (
+              <Link href="/sign-in" onClick={() => setOpen(false)} className={`${SIGN_IN} min-h-12 text-lg`}>
+                <LogIn aria-hidden className="size-5" />
+                Sign in
+              </Link>
+            )}
           </div>
         </nav>
       </dialog>

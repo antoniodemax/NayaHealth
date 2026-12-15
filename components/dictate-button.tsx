@@ -96,11 +96,11 @@ export function DictateButton({ kind, onFill, label = "Fill by voice" }: { kind:
     setNote(
       r.fallback
         ? FREE_TEXT[kind]
-          ? `Nimmi couldn't pick out the fields, so your words are in ${FREE_TEXT[kind]}. Check before saving.`
-          : "Nimmi couldn't pick out the fields. Type them in."
+          ? `Naya couldn't pick out the fields, so your words are in ${FREE_TEXT[kind]}. Check before saving.`
+          : "Naya couldn't pick out the fields. Type them in."
         : names.length
           ? `Filled ${names.length} field${names.length === 1 ? "" : "s"} from what you said. Check them before saving.${missed}`
-          : `Nimmi couldn't pick out any fields.${missed}`,
+          : `Naya couldn't pick out any fields.${missed}`,
     );
   }
 
@@ -155,7 +155,7 @@ export function DictateButton({ kind, onFill, label = "Fill by voice" }: { kind:
     };
     rec.onerror = (e) => {
       failed = true;
-      setNote(e.error === "not-allowed" ? BLOCKED : e.error === "no-speech" ? "Nimmi didn't hear anything. Try again." : UNSUPPORTED);
+      setNote(e.error === "not-allowed" ? BLOCKED : e.error === "no-speech" ? "Naya didn't hear anything. Try again." : UNSUPPORTED);
     };
     rec.onend = () => {
       const said = parts.join(" ").trim();

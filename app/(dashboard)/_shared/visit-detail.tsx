@@ -37,7 +37,7 @@ function Triage({ t }: { t: NonNullable<VisitDetail["triage"]> }) {
     <div className="space-y-2">
       <p className="flex flex-wrap items-center gap-2">
         <TriageBadge category={t.category} />
-        {t.category !== t.suggested && <span className="text-sm text-muted">Nimmi suggested {TRIAGE_LABEL[t.suggested]}</span>}
+        {t.category !== t.suggested && <span className="text-sm text-muted">Naya suggested {TRIAGE_LABEL[t.suggested]}</span>}
         <span className="text-sm text-muted tabular-nums">at {formatTime(t.at)}</span>
       </p>
       <p>

@@ -2,7 +2,7 @@
 
 import { useAuth, UserButton } from "@clerk/nextjs";
 import {
-  CalendarClock, CalendarDays, Circle, CircleCheck, Check, ClipboardList, DoorOpen, FileText, FlaskConical, History, Inbox, Layers, List, Menu, Monitor, Moon, PanelLeft,
+  CalendarClock, CalendarDays, Circle, ShieldCheck, CircleCheck, Check, ClipboardList, DoorOpen, FileText, FlaskConical, History, Inbox, Layers, List, Menu, Monitor, Moon, PanelLeft,
   PanelLeftClose, Pill, Plus, Receipt, Search, ShieldAlert, Stethoscope, Sun, TestTube, TriangleAlert, Undo2, User, UserPlus, Users, Wallet, X,
   type LucideIcon,
 } from "lucide-react";
@@ -17,7 +17,7 @@ import type { NavItem } from "@/lib/policy";
 // NAV (lib/policy.ts) names its icons as lucide-react component names.
 const ICONS: Record<string, LucideIcon> = {
   Search, TriangleAlert, Users, TestTube, FlaskConical, CircleCheck, Undo2, Inbox, Plus, Receipt, Check, List, User,
-  CalendarDays, Layers, ShieldAlert, UserPlus, DoorOpen, Stethoscope, ClipboardList, Wallet, Pill, FileText, CalendarClock,
+  CalendarDays, Layers, ShieldAlert, UserPlus, DoorOpen, Stethoscope, ClipboardList, Wallet, Pill, FileText, CalendarClock, ShieldCheck,
 };
 const iconFor = (name: string) => ICONS[name] ?? Circle;
 
@@ -177,7 +177,7 @@ export function Sidebar({ items, staff, counts, search }: {
         }
       >
         <div className="flex h-14 items-center justify-between border-b border-line px-4 md:hidden">
-          <span className="text-lg font-bold">Nimmi</span>
+          <span className="text-lg font-bold">Naya Health</span>
           <button type="button" onClick={closeDrawer} className="grid size-11 place-items-center rounded-md hover:bg-sunken">
             <X aria-hidden className="size-5" />
             <span className="sr-only">Close menu</span>

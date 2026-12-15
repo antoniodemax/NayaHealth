@@ -42,7 +42,7 @@ export function Release({ id, test, patient, sensitive }: { id: string; test: st
         confirmDisabled={!discussed}
         safe
       >
-        <p>{test} is a sensitive test. Release it only after you have talked with the patient. They will see the value in Nimmi.</p>
+        <p>{test} is a sensitive test. Release it only after you have talked with the patient. They will see the value in Naya Health.</p>
         <label className="mt-4 flex min-h-11 items-center gap-3 font-bold">
           <input type="checkbox" checked={discussed} onChange={(e) => setDiscussed(e.target.checked)} className="size-5 accent-accent" />
           I have discussed this result with the patient

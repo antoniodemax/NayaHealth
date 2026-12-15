@@ -44,7 +44,7 @@ export function Onboarding() {
       <>
         <h1 className="mt-2 text-3xl font-bold tracking-tight">Link your hospital record</h1>
         <p className="mt-3 text-muted text-pretty">
-          Enter the patient code from your Guru Nanak Hospital card or wristband, and the last 4 digits of the phone
+          Enter the patient code from your hospital card or wristband, and the last 4 digits of the phone
           number you gave the hospital.
         </p>
         <form action={action} className="mt-8 space-y-5">

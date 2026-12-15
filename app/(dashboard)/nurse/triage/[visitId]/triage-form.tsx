@@ -112,7 +112,7 @@ export function TriageForm({ visitId, patient, ageYears, triaged, doctors, conte
         <fieldset>
           <legend className="mb-1 font-bold">Triage category</legend>
           <p aria-live="polite" className="mb-2">
-            Nimmi suggests <b>{TRIAGE_LABEL[suggested]}</b>. You decide.
+            Naya suggests <b>{TRIAGE_LABEL[suggested]}</b>. You decide.
           </p>
           <div className="flex flex-wrap gap-4">
             {TRIAGE_CATEGORIES.map((c) => (
@@ -132,7 +132,7 @@ export function TriageForm({ visitId, patient, ageYears, triaged, doctors, conte
           <p>
             Complaint: <b>{values.complaint}</b>
           </p>
-          {category !== suggested && <p>You changed Nimmi&apos;s suggestion ({TRIAGE_LABEL[suggested]}).</p>}
+          {category !== suggested && <p>You changed Naya&apos;s suggestion ({TRIAGE_LABEL[suggested]}).</p>}
         </div>
       </Dialog>
     </>
