@@ -12,8 +12,8 @@ export default function DemoPage({ searchParams }: PageProps<"/demo">) {
     <>
       <SiteHeader />
       <main id="main" className="flex-1">
-        <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 md:py-16">
-          <h1 className="text-4xl font-extrabold tracking-tight text-balance text-accent sm:text-5xl">Try every role</h1>
+        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 md:py-16">
+          <h1 className="text-4xl font-extrabold tracking-tight text-balance sm:text-5xl">Try every role</h1>
           <p className="mt-4 max-w-[60ch] text-lg text-pretty">
             Each card signs you in as a demo account in one click and opens that role&apos;s own screen. Every patient,
             test and result is synthetic.
@@ -23,7 +23,7 @@ export default function DemoPage({ searchParams }: PageProps<"/demo">) {
             <DemoCards searchParams={searchParams} detailed />
           </Suspense>
 
-          <section aria-labelledby="manual" className="mt-12 flex gap-4 rounded-xl border border-line bg-sunken p-6">
+          <section aria-labelledby="manual" className="mt-12 flex gap-4 rounded-3xl bg-sunken p-6">
             <KeyRound aria-hidden className="mt-1 size-6 shrink-0 text-accent" />
             <div>
               <h2 id="manual" className="text-xl font-bold">Sign in by hand</h2>

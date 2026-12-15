@@ -6,7 +6,7 @@ import { HomeLink } from "@/components/home-link";
 import { FOOTER_DOTS } from "./hero-art";
 
 const REPO = "https://github.com/simpleHacker0893/Nimmi-Front-desk-outreach";
-const WRAP = "mx-auto max-w-5xl px-4 sm:px-6";
+const WRAP = "mx-auto max-w-6xl px-4 sm:px-6";
 
 const EXPLORE = [
   { href: "/#how", label: "How it works" },
