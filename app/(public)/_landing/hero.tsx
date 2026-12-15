@@ -5,11 +5,11 @@ import { FlagBadge, StatusBadge } from "@/components/status-badge";
 
 export const WRAP = "mx-auto max-w-6xl px-4 sm:px-6";
 export const CARD = "rounded-3xl bg-raised p-6";
-// White text needs the darker end of the brand; the light end is kept to the corner where no text sits.
-export const BRAND_PANEL = "rounded-[2.5rem] bg-[linear-gradient(120deg,var(--brand-strong)_0%,var(--brand)_55%,var(--brand-light)_100%)] text-white [&_:focus-visible]:outline-white";
+// White text is only safe on the darker brand shades, so the panel stays between them; the hero adds its light glow behind the phone, where no text sits.
+export const BRAND_PANEL = "rounded-[2.5rem] bg-[linear-gradient(120deg,var(--brand-strong),var(--brand))] text-white [&_:focus-visible]:outline-white";
 const PILL = "inline-flex min-h-12 items-center justify-center rounded-full px-7 font-bold transition-colors duration-200";
 export const PILL_PRIMARY = `${PILL} bg-accent text-accent-ink hover:bg-accent-strong`;
-export const PILL_WHITE = `${PILL} bg-white text-[#a30d25] hover:bg-white/85`;
+export const PILL_WHITE = `${PILL} bg-white text-brand-strong hover:bg-white/85`;
 
 // Example screens are built from the app's own badges, so they can't drift from the real thing.
 export function Phone({ title, children, className = "" }: { title: string; children: ReactNode; className?: string }) {
@@ -84,6 +84,8 @@ export function Hero() {
             <a href="#how" className="inline-flex min-h-12 items-center rounded-full px-4 font-bold underline decoration-white/50 hover:decoration-white">How it works</a>
           </div>
         </div>
+
+        <span aria-hidden className="absolute inset-y-0 right-0 hidden w-1/2 rounded-r-[2.5rem] bg-[radial-gradient(circle_at_85%_30%,var(--brand-light),transparent_65%)] opacity-70 lg:block" />
 
         {/* The phone rises out of the panel's top edge, where the reference has its photo. */}
         <div aria-hidden className="relative hidden lg:block">

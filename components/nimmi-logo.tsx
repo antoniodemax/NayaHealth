@@ -7,8 +7,8 @@ export function NimmiLogo({ onDark = false, className = "h-9 md:h-10" }: { onDar
   return (
     <svg viewBox="0 0 142 40" overflow="visible" role="img" aria-label="Nimmi" className={`w-auto shrink-0 ${className}`}>
       <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stopColor="#c8102e" />
-        <stop offset="1" stopColor="#e5364b" />
+        <stop offset="0" stopColor="#097480" />
+        <stop offset="1" stopColor="#19b9c9" />
       </linearGradient>
       <rect width="40" height="40" rx="12" fill={`url(#${id})`} />
       <path d="M5 27h7V13l16 14V13h2.5" fill="none" stroke="#fff" strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round" />

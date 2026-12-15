@@ -5,39 +5,39 @@
   color-scheme: light dark;
 
   /* Nimmi's own palette (D82). Co-branding with the hospital is by name, not by colour. */
-  --brand: #c8102e;
-  --brand-strong: #a30d25;
-  --brand-light: #e5364b;
-  /* Oxblood: the hero panel and footer band. Lifted in dark so it still reads against the page. */
-  --brand-deep: light-dark(#24090f, #5a1424);
+  --brand: #097480;
+  --brand-strong: #075c66;
+  /* Too pale for white text: only for gradient ends and marks that carry no text. */
+  --brand-light: #19b9c9;
+  /* Deep teal: the footer band. Lifted in dark so it still reads against the page. */
+  --brand-deep: light-dark(#06262c, #0f4a55);
   --brand-gradient: linear-gradient(135deg, var(--brand), var(--brand-light));
-  --shadow-brand: 0 8px 24px rgb(200 16 46 / 0.14);
+  --shadow-brand: 0 8px 24px rgb(9 116 128 / 0.14);
 
-  --surface: light-dark(#faf7f6, #140b0d);
-  --surface-raised: light-dark(#ffffff, #1f1215);
-  --surface-sunken: light-dark(#f3eeec, #0d0708);
-  --ink: light-dark(#1f1416, #fbf5f5);
-  --muted: light-dark(#5f5053, #b9a9ac);
-  --line: light-dark(#e8dfdc, #38252a);
-  --line-strong: light-dark(#7d6e71, #84696f);
+  --surface: light-dark(#f5f9fa, #081417);
+  --surface-raised: light-dark(#ffffff, #0f2026);
+  --surface-sunken: light-dark(#e9f1f3, #050d10);
+  --ink: light-dark(#10222a, #f2fafb);
+  --muted: light-dark(#4a5f66, #a3b8be);
+  --line: light-dark(#d8e4e7, #1f363d);
+  --line-strong: light-dark(#6b8088, #5f7c85);
 
-  --accent: light-dark(var(--brand), #ff8a96);
-  --accent-strong: light-dark(var(--brand-strong), #ffb3bb);
-  --accent-ink: light-dark(#ffffff, #140b0d);
-  --accent-soft: light-dark(#fdecee, #4a1620);
+  --accent: light-dark(var(--brand), #5fd6e3);
+  --accent-strong: light-dark(var(--brand-strong), #9be8f0);
+  --accent-ink: light-dark(#ffffff, #081417);
+  --accent-soft: light-dark(#e0f6f8, #0f3a42);
 
   --step-done: var(--accent);
   /* Yellow is 1.5:1 on white, so it is only ever a fill with an ink edge or ink text. */
   --step-current: #ffcc00;
-  --step-todo: light-dark(#7d6e71, #84696f);
+  --step-todo: light-dark(#6b8088, #5f7c85);
 
   --old: light-dark(#9a5d00, #fdb022);
   --old-soft: light-dark(#fff7e5, #3d2410);
   --missing: light-dark(#6941c6, #b9a6ff);
   --missing-soft: light-dark(#f1edfb, #2a1f4d);
-  /* Sent back and errors share this darker, bluer red. With a red brand they are told apart from buttons by form: a soft badge with an icon and a label, never a solid pill. */
-  --sentback: light-dark(#8f1239, #ff8fb8);
-  --sentback-soft: light-dark(#fce8ee, #3d1020);
+  --sentback: light-dark(#c62828, #ff8fab);
+  --sentback-soft: light-dark(#fdecec, #3d1020);
   --ok: light-dark(#0f7a52, #5fd3a0);
   --ok-soft: light-dark(#e8f6ef, #0f3326);
 }
@@ -69,6 +69,7 @@
   --color-sentback: var(--sentback);
   --color-sentback-soft: var(--sentback-soft);
   --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
   --color-brand-deep: var(--brand-deep);
 
   /* Landing only. Used behind motion-safe:, because the reduced-motion rule below shortens durations, which would make an infinite loop flicker rather than stop. */
@@ -102,7 +103,7 @@ html { scrollbar-color: var(--line-strong) transparent; }
   body:has(#tabbar) [role="group"][aria-label="Ask Nimmi"] { bottom: calc(5rem + env(safe-area-inset-bottom)); }
 }
 
-dialog::backdrop { background: rgb(36 9 15 / 0.45); }
+dialog::backdrop { background: rgb(6 38 44 / 0.45); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }

@@ -213,9 +213,9 @@ export default function Home({ searchParams }: PageProps<"/">) {
               <span aria-hidden className="absolute top-5 right-[7%] left-[7%] hidden h-0.5 bg-white/40 lg:block" />
               {MAIN_STEPS.map((step, i) => (
                 <li key={step} className="relative flex gap-4 lg:flex-col lg:items-center lg:gap-3 lg:text-center">
-                  <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[#24090f] font-bold text-white ring-4 ring-white/25">{i + 1}</span>
+                  <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[#06262c] font-bold text-white ring-4 ring-white/25">{i + 1}</span>
                   <p>
-                    <span className="inline-block rounded-full bg-white px-3 py-1 text-sm font-bold text-[#1f1416]">{STEP_META[step].label}</span>
+                    <span className="inline-block rounded-full bg-white px-3 py-1 text-sm font-bold text-[#10222a]">{STEP_META[step].label}</span>
                     <span className="mt-1.5 block text-sm text-white/90 text-pretty">{WHO_MOVES[step]}</span>
                   </p>
                 </li>

@@ -53,13 +53,15 @@ it("white text on the deep brand band is at least 7:1", () => {
   expect(contrast("#ffffff", resolve("brand-deep", "light"))).toBeGreaterThanOrEqual(7);
 });
 
-it("the brand is red", () => {
+it("the brand is teal-blue", () => {
   const h = hue(resolve("brand", "light"));
-  expect(h >= 340 || h <= 10).toBe(true);
+  expect(h).toBeGreaterThanOrEqual(175);
+  expect(h).toBeLessThanOrEqual(200);
 });
 
-it("sent back is a different red from the brand", () => {
-  expect(resolve("sentback", "light")).not.toBe(resolve("accent", "light"));
+it("sent back is red, well away from the brand", () => {
+  const h = hue(resolve("sentback", "light"));
+  expect(h >= 340 || h <= 15).toBe(true);
 });
 
 it.each(["surface", "surface-raised"])("the deep brand band stands apart from %s in dark", (bg) => {
