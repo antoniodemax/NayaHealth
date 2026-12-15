@@ -1,14 +1,14 @@
-import { Check, ChevronDown, EyeOff, FileLock2, MessageCircle, MessageSquareQuote, ScrollText, X } from "lucide-react";
+import { ChevronDown, EyeOff, FileLock2, MessageSquareQuote, ScrollText, Search, Smartphone, TriangleAlert } from "lucide-react";
 import Link from "next/link";
 import { Suspense, type ReactNode } from "react";
 import { DemoCardList, DemoCards } from "@/app/(public)/_landing/demo-cards";
-import { CARD, Hero, PILL_GHOST, PILL_PRIMARY, ROUND, WRAP } from "@/app/(public)/_landing/hero";
-import { DOTS, Pulse } from "@/app/(public)/_landing/hero-art";
+import { BRAND_PANEL, CARD, DoctorPhone, Hero, PatientPhone, PILL_PRIMARY, ReceptionPhone, WRAP } from "@/app/(public)/_landing/hero";
 import { StepsStrip } from "@/app/(public)/_landing/steps-strip";
 import { PilotForm } from "@/app/(public)/_landing/pilot-form";
 import { SiteHeader } from "@/app/(public)/_landing/site-header";
 import { SiteFooter } from "@/app/(public)/_landing/site-footer";
-import { MAIN_STEPS, STEP_META } from "@/components/status-badge";
+import { FlagBadge, MAIN_STEPS, STEP_META } from "@/components/status-badge";
+import { StepTracker } from "@/components/step-tracker";
 import { WelcomeToast } from "@/components/welcome-toast";
 import { readViewer } from "@/lib/access";
 import { homeFor } from "@/lib/policy";
@@ -49,12 +49,12 @@ const ROLES = [
 ];
 
 const ACCESS = [
-  { role: "Reception", sees: false, step: "Yes", value: "Never" },
-  { role: "Accounts", sees: false, step: "Payment only", value: "Never. Sees the test name and price." },
-  { role: "Nurse", sees: true, step: "Yes", value: "Only for patients assigned to them" },
-  { role: "Doctor", sees: true, step: "Own patients", value: "Own patients" },
-  { role: "Lab", sees: true, step: "Tests on the bench", value: "To record and verify them" },
-  { role: "Patient", sees: true, step: "Own tests", value: "After the doctor releases them" },
+  { role: "Reception", step: "Yes", value: "Never" },
+  { role: "Accounts", step: "Payment only", value: "Never. Sees the test name and price." },
+  { role: "Nurse", step: "Yes", value: "Only for patients assigned to them" },
+  { role: "Doctor", step: "Own patients", value: "Own patients" },
+  { role: "Lab", step: "Tests on the bench", value: "To record and verify them" },
+  { role: "Patient", step: "Own tests", value: "After the doctor releases them" },
 ];
 
 // Nimmi has no real users yet (PRODUCT.md: no invented testimonials), so these are labelled design scenarios.
@@ -91,18 +91,26 @@ const FAQ = [
   { q: "Which languages does it use?", a: "English for now. A Kiswahili voice assistant is planned." },
 ];
 
-// The three steps floated over the pulse line: the first, the one the examples sit on, and the last.
-const FLOATING = [
-  { step: "ordered", at: "md:top-6 md:left-6" },
-  { step: "in_analysis", at: "md:top-1/2 md:right-6 md:-translate-y-1/2" },
-  { step: "released_to_patient", at: "md:bottom-6 md:left-16" },
-] as const;
+const DESK = [
+  { Icon: Search, title: "Search and read the step", text: "Reception searches a name, phone or patient code and reads the step." },
+  { Icon: Smartphone, title: "Patients follow along", text: "Patients follow their own tests on their phone." },
+  { Icon: TriangleAlert, title: "Stuck tests come to you", text: "Old and missing tests are listed for staff, without anyone asking." },
+  { Icon: EyeOff, title: "Values stay with the care team", text: "Reception and accounts only see the step." },
+];
+
+const PRIVACY = [
+  { Icon: ScrollText, title: "Every view is logged.", text: "Who opened what, and when, including attempts that were refused." },
+  { Icon: FileLock2, title: "No admin can read results.", text: "There is no role above the access rules." },
+  { Icon: EyeOff, title: "Sensitive tests stay private.", text: "Outside the care team they show only as “Confidential test”." },
+];
+
+const H2 = "text-3xl leading-[1.1] font-bold tracking-tight text-balance md:text-[2.5rem]";
 
 function Section({ id, title, intro, children }: { id: string; title: string; intro?: string; children: ReactNode }) {
   return (
     <section id={id} aria-labelledby={`${id}-title`} className={`scroll-mt-20 ${WRAP} py-12 md:py-16`}>
       <div className="md:flex md:items-end md:justify-between md:gap-12">
-        <h2 id={`${id}-title`} className="max-w-[20ch] text-3xl leading-[1.08] font-bold tracking-tight text-balance md:text-[2.75rem]">{title}</h2>
+        <h2 id={`${id}-title`} className={`max-w-[20ch] ${H2}`}>{title}</h2>
         {intro && <p className="mt-3 max-w-[42ch] text-muted text-pretty md:mt-0 md:pb-1">{intro}</p>}
       </div>
       {children}
@@ -119,111 +127,122 @@ export default function Home({ searchParams }: PageProps<"/">) {
 
       <SiteHeader />
 
-      <main id="main" className="flex-1">
+      <main id="main" className="flex-1 overflow-x-clip">
         <Hero />
 
-        <Section id="desk" title="What changes at the desk">
-          <div className="mt-8 grid gap-4 md:grid-cols-2">
-            <div className="rounded-3xl bg-sunken p-6 sm:p-8">
-              <h3 className="text-xl font-bold">Today</h3>
-              <ul className="mt-4 space-y-3 text-muted">
-                {["Patients queue at reception to ask if their result is ready.", "Reception phones the lab, and the lab looks through the bench.", "A test that stalled stays unnoticed until a patient complains."].map((t) => (
-                  <li key={t} className="flex gap-3"><X aria-hidden className="mt-0.5 size-5 shrink-0" />{t}</li>
-                ))}
-              </ul>
-            </div>
-            <div className="rounded-3xl bg-brand-deep p-6 text-white sm:p-8">
-              <h3 className="text-xl font-bold">With Nimmi</h3>
-              <ul className="mt-4 space-y-3 text-white/85">
-                {["Reception searches a name, phone or patient code and reads the step.", "Patients follow their own tests on their phone.", "Old and missing tests are listed for staff, without anyone asking."].map((t) => (
-                  <li key={t} className="flex gap-3"><Check aria-hidden className="mt-0.5 size-5 shrink-0 text-step-current" />{t}</li>
-                ))}
-              </ul>
+        <section id="desk" aria-labelledby="desk-title" className={`scroll-mt-20 ${WRAP} grid items-center gap-12 py-12 md:py-16 lg:grid-cols-2`}>
+          <div className="relative mx-auto w-full max-w-md pb-8 pl-8">
+            <span aria-hidden className="absolute bottom-0 left-0 h-40 w-44 rounded-[2.5rem] rounded-tr-none bg-ink" />
+            <div className="relative rounded-[2.5rem] rounded-tl-none bg-[linear-gradient(160deg,var(--brand)_0%,var(--brand-light)_100%)] p-6 sm:p-8">
+              <figure className="rounded-3xl bg-raised p-5 text-ink shadow-[0_24px_50px_rgb(0_0_0/0.25)]">
+                <p className="font-bold">Full blood count</p>
+                <p className="text-sm text-muted">Baraka Otieno, 34</p>
+                <div className="mt-4 text-sm">
+                  <StepTracker current="in_analysis" orientation="vertical" />
+                </div>
+                <figcaption className="border-t border-line pt-2 text-xs text-muted">Example, synthetic data.</figcaption>
+              </figure>
             </div>
           </div>
-        </Section>
-
-        <section id="how" aria-labelledby="how-title" className={`scroll-mt-20 ${WRAP} py-12 md:py-16`}>
-          <div className="grid items-center gap-10 md:grid-cols-2">
-            <div>
-              <h2 id="how-title" className="max-w-[16ch] text-3xl leading-[1.08] font-bold tracking-tight text-balance md:text-[2.75rem]">
-                How it works: seven steps, one answer
-              </h2>
-              <p className="mt-4 max-w-[46ch] text-muted text-pretty">
-                Each test moves through the same steps. Whoever does the work moves the test, so the step is always current.
-              </p>
-              <div className="mt-6 flex flex-wrap gap-2">
-                <Link href="/demo" className={PILL_PRIMARY}>Try the demo</Link>
-                <a href="#privacy" className={PILL_GHOST}>Who sees what</a>
-              </div>
-            </div>
-            <div className="relative grid gap-3 rounded-[2rem] bg-sunken p-5 md:block md:h-[24rem]" style={DOTS}>
-              <Pulse className="absolute inset-x-6 top-1/2 hidden h-40 w-[calc(100%-3rem)] -translate-y-1/2 md:block" />
-              {FLOATING.map(({ step, at }) => {
-                const { label, Icon } = STEP_META[step];
-                return (
-                  <div key={step} className={`flex max-w-xs items-start gap-3 rounded-2xl bg-raised p-4 shadow-[var(--shadow-brand)] md:absolute ${at}`}>
-                    <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent">
-                      <Icon aria-hidden className="size-5" />
-                    </span>
-                    <p><span className="block font-bold">{label}</span><span className="text-sm text-muted">{WHO_MOVES[step]}</span></p>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-
-          <ol className={`${CARD} mt-8 grid gap-x-10 gap-y-6 sm:grid-cols-2 sm:p-8 lg:grid-cols-4`}>
-            {MAIN_STEPS.map((step, i) => {
-              const { label, Icon } = STEP_META[step];
-              return (
-                <li key={step}>
-                  <p className="flex items-center gap-2 font-bold">
-                    <Icon aria-hidden className="size-5 shrink-0 text-accent" />
-                    <span className="sr-only">Step {i + 1}: </span>
-                    {label}
-                  </p>
-                  <p className="mt-1 text-muted text-pretty">{WHO_MOVES[step]}</p>
+          <div>
+            <h2 id="desk-title" className={H2}>
+              What changes <span className="text-accent">at the desk</span>
+            </h2>
+            <p className="mt-3 max-w-[52ch] text-muted text-pretty">
+              Today, patients queue at reception to ask if their result is ready, reception phones the lab, and a test
+              that stalled stays unnoticed until a patient complains.
+            </p>
+            <ul className="mt-6 space-y-3">
+              {DESK.map(({ Icon, title, text }) => (
+                <li key={title} className="flex items-center gap-4 rounded-2xl border border-line bg-raised p-4">
+                  <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-accent text-accent-ink">
+                    <Icon aria-hidden className="size-6" />
+                  </span>
+                  <p><span className="block font-bold">{title}</span><span className="text-sm text-muted">{text}</span></p>
                 </li>
-              );
-            })}
-          </ol>
+              ))}
+            </ul>
+          </div>
         </section>
 
-        <div className={`${WRAP} grid gap-4 py-4 md:grid-cols-3`}>
-          <div className={CARD}>
-            <h2 className="text-2xl leading-tight font-bold tracking-tight">Status for many, values for few</h2>
-            <ul className="mt-5 space-y-2">
-              {ACCESS.map((r) => (
-                <li key={r.role} className="grid grid-cols-[5.5rem_1fr_auto] items-center gap-3 text-sm">
-                  <span className="font-bold">{r.role}</span>
-                  <span aria-hidden className={`h-3 rounded-full ${r.sees ? "bg-accent" : "border border-dashed border-line-strong"}`} />
-                  <span className="text-muted">{r.sees ? "Sees the value" : "Never"}</span>
+        <section id="privacy" aria-labelledby="privacy-title" className={`scroll-mt-20 ${WRAP} grid items-center gap-12 py-12 md:py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]`}>
+          <div>
+            <h2 id="privacy-title" className={H2}>Privacy by design: status for many, values for few</h2>
+            <p className="mt-3 max-w-[46ch] text-muted text-pretty">
+              Knowing where a test is helps many people. The result itself belongs to the patient and their care team.
+            </p>
+            <ul className="mt-6 space-y-3">
+              {PRIVACY.map(({ Icon, title, text }) => (
+                <li key={title} className="flex items-center gap-4 rounded-2xl border-2 border-accent/35 p-4">
+                  <Icon aria-hidden className="size-8 shrink-0 text-accent" />
+                  <p><strong>{title}</strong> <span className="text-muted">{text}</span></p>
                 </li>
               ))}
             </ul>
           </div>
-          <div className={`${CARD} flex flex-col items-center text-center`}>
-            <h2 className="text-2xl leading-tight font-bold tracking-tight">Try every role</h2>
-            <ul aria-hidden className="mt-6 flex flex-1 items-center justify-center -space-x-2">
-              {ROLES.map((r, i) => (
-                <li key={r.role} className={`grid place-items-center rounded-full border-4 border-raised bg-accent-soft font-bold text-accent ${i === 2 || i === 3 ? "size-16 text-xl" : "size-12"}`}>
-                  {r.role[0]}
+          <div className="overflow-hidden rounded-3xl bg-raised shadow-[var(--shadow-brand)]">
+            <table className="w-full text-left text-sm sm:text-base">
+              <caption className="sr-only">Who sees a test&apos;s step and who sees its value</caption>
+              <thead className="bg-brand text-white">
+                <tr>
+                  <th scope="col" className="px-4 py-4 align-top sm:px-5">Role</th>
+                  <th scope="col" className="px-4 py-4 align-top sm:px-5">Sees the step</th>
+                  <th scope="col" className="px-4 py-4 align-top sm:px-5">Sees the value</th>
+                </tr>
+              </thead>
+              <tbody>
+                {ACCESS.map((r) => (
+                  <tr key={r.role} className="border-t border-line">
+                    <th scope="row" className="px-4 py-3.5 align-top sm:px-5">{r.role}</th>
+                    <td className="px-4 py-3.5 align-top sm:px-5">{r.step}</td>
+                    <td className="px-4 py-3.5 align-top sm:px-5">{r.value}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="how" aria-labelledby="how-title" className={`scroll-mt-20 ${WRAP} py-12 md:py-16`}>
+          <div className={`${BRAND_PANEL} overflow-hidden px-6 pt-10 sm:px-10 sm:pt-14`}>
+            <h2 id="how-title" className={`mx-auto max-w-[22ch] text-center ${H2}`}>How it works: seven steps, one answer</h2>
+            <p className="mx-auto mt-3 max-w-[52ch] text-center text-white/90 text-pretty">
+              Each test moves through the same steps. Whoever does the work moves the test, so the step is always current.
+            </p>
+            <ol className="relative mt-10 grid gap-5 lg:grid-cols-7 lg:gap-3">
+              <span aria-hidden className="absolute top-5 right-[7%] left-[7%] hidden h-0.5 bg-white/40 lg:block" />
+              {MAIN_STEPS.map((step, i) => (
+                <li key={step} className="relative flex gap-4 lg:flex-col lg:items-center lg:gap-3 lg:text-center">
+                  <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[#24090f] font-bold text-white ring-4 ring-white/25">{i + 1}</span>
+                  <p>
+                    <span className="inline-block rounded-full bg-white px-3 py-1 text-sm font-bold text-[#1f1416]">{STEP_META[step].label}</span>
+                    <span className="mt-1.5 block text-sm text-white/90 text-pretty">{WHO_MOVES[step]}</span>
+                  </p>
                 </li>
               ))}
-            </ul>
-            <Link href="/demo" className="mt-6 inline-flex min-h-12 items-center justify-center rounded-full bg-ink px-8 font-bold text-surface transition-colors duration-200 hover:bg-accent hover:text-accent-ink">
-              Try the demo
-            </Link>
+            </ol>
+            <div className="mt-10 flex justify-center gap-6 lg:gap-12">
+              <ReceptionPhone className="-mb-10 hidden md:block" />
+              <DoctorPhone className="-mb-10 hidden md:block" />
+              <PatientPhone className="-mb-24" />
+            </div>
           </div>
-          <div className={`${CARD} flex flex-col`}>
-            <h2 className="text-2xl leading-tight font-bold tracking-tight">Follow your own tests</h2>
-            <p className="mt-3 flex-1 text-muted text-pretty">{ROLES[5].helps}</p>
-            <Link href="/demo" aria-label="Try Ask Nimmi in the demo" className={`${ROUND} mt-6 bg-accent text-accent-ink hover:bg-accent-strong`}>
-              <MessageCircle aria-hidden className="size-6" fill="currentColor" />
-            </Link>
-          </div>
-        </div>
+
+          <h3 className="mt-12 text-2xl font-bold tracking-tight">Stuck tests come to you</h3>
+          <dl className="mt-4 grid gap-4 md:grid-cols-2">
+            <div className={CARD}>
+              <dt><FlagBadge flag="old" /></dt>
+              <dd className="mt-3 max-w-[50ch] text-muted">The test has been in its step longer than its usual turnaround time.</dd>
+            </div>
+            <div className={CARD}>
+              <dt><FlagBadge flag="missing" /></dt>
+              <dd className="mt-3 max-w-[50ch] text-muted">
+                The test was ordered but never got past Paid by the end of the visit, or within 24 hours for an admitted patient.
+              </dd>
+            </div>
+          </dl>
+          <p className="mt-8 text-center"><Link href="/demo" className={PILL_PRIMARY}>Try the demo</Link></p>
+        </section>
 
         <Section id="roles" title="Who it helps" intro="Every role gets its own screen, opened on the question that role is asked most.">
           <dl className={`${CARD} mt-8 grid gap-x-10 sm:grid-cols-2 sm:px-8 lg:grid-cols-3`}>
@@ -234,48 +253,6 @@ export default function Home({ searchParams }: PageProps<"/">) {
               </div>
             ))}
           </dl>
-        </Section>
-
-        <Section
-          id="privacy"
-          title="Privacy by design: status for many, values for few"
-          intro="Knowing where a test is helps many people. The result itself belongs to the patient and their care team."
-        >
-          <div className="mt-8 overflow-hidden rounded-3xl bg-raised">
-            <table className="w-full text-left text-sm sm:text-base">
-              <caption className="sr-only">Who sees a test&apos;s step and who sees its value</caption>
-              <thead className="bg-brand-deep text-white">
-                <tr>
-                  <th scope="col" className="px-4 py-4 align-top sm:px-6">Role</th>
-                  <th scope="col" className="px-4 py-4 align-top sm:px-6">Sees the step</th>
-                  <th scope="col" className="px-4 py-4 align-top sm:px-6">Sees the value</th>
-                </tr>
-              </thead>
-              <tbody>
-                {ACCESS.map((r) => (
-                  <tr key={r.role} className="border-t border-line">
-                    <th scope="row" className="px-4 py-3.5 align-top sm:px-6">{r.role}</th>
-                    <td className="px-4 py-3.5 align-top sm:px-6">{r.step}</td>
-                    <td className="px-4 py-3.5 align-top sm:px-6">{r.value}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <ul className="mt-8 grid gap-6 md:grid-cols-3">
-            <li className="flex gap-3">
-              <ScrollText aria-hidden className="mt-0.5 size-6 shrink-0 text-accent" />
-              <p><strong>Every view is logged.</strong> <span className="text-muted">Who opened what, and when, including attempts that were refused.</span></p>
-            </li>
-            <li className="flex gap-3">
-              <FileLock2 aria-hidden className="mt-0.5 size-6 shrink-0 text-accent" />
-              <p><strong>No admin can read results.</strong> <span className="text-muted">There is no role above the access rules.</span></p>
-            </li>
-            <li className="flex gap-3">
-              <EyeOff aria-hidden className="mt-0.5 size-6 shrink-0 text-accent" />
-              <p><strong>Sensitive tests stay private.</strong> <span className="text-muted">Outside the care team they show only as &ldquo;Confidential test&rdquo;.</span></p>
-            </li>
-          </ul>
         </Section>
 
         <Section
