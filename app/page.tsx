@@ -257,7 +257,7 @@ export default function Home({ searchParams }: PageProps<"/">) {
 
         <Section
           id="scenarios"
-          title="Illustrative scenarios from the Guru Nanak pilot design"
+          title="Illustrative scenarios from the pilot design"
           intro="Nimmi has no real users yet. These are the moments it is designed for, not quotes from real people."
         >
           <ul className="mt-8 grid gap-4 md:grid-cols-3">
@@ -306,7 +306,7 @@ export default function Home({ searchParams }: PageProps<"/">) {
                 For hospitals: bring Nimmi to yours
               </h2>
               <p className="mt-4 max-w-[45ch] text-ink/80">
-                Nimmi runs at Guru Nanak Hospital first. Setting it up for other hospitals is on our roadmap. Leave a
+                Nimmi starts with one pilot hospital. Setting it up for other hospitals is on our roadmap. Leave a
                 contact and we will call you about a pilot.
               </p>
               <p className="mt-3 max-w-[45ch] text-sm text-ink/80">We only ask for a contact. Please don&apos;t send patient details.</p>
