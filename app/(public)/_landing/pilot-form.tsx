@@ -1,6 +1,6 @@
 "use client";
 
-import { CircleCheck, Send } from "lucide-react";
+import { CircleAlert, CircleCheck, Send } from "lucide-react";
 import { useActionState } from "react";
 import type { PilotState } from "@/lib/pilot-request";
 import { requestPilot } from "./pilot-action";
@@ -47,7 +47,10 @@ export function PilotForm() {
               className="mt-1 block min-h-12 w-full rounded-xl border border-line-strong bg-raised px-3 aria-invalid:border-sentback"
             />
             {error && (
-              <p id={`pilot-${f.name}-error`} className="mt-1 text-sm text-sentback">{error}</p>
+              <p id={`pilot-${f.name}-error`} className="mt-1 flex items-start gap-1.5 text-sm font-bold text-sentback">
+                <CircleAlert aria-hidden className="mt-0.5 size-4 shrink-0" />
+                {error}
+              </p>
             )}
           </div>
         );

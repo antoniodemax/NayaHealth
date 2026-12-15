@@ -397,7 +397,7 @@ export function AskNimmi() {
             <span className="flex-1 text-sm font-bold text-ink">
               Listening… <span className="font-normal text-muted tabular-nums">{clock(seconds)} / {clock(MAX_SECONDS)}</span>
             </span>
-            <button type="button" onClick={toggleMic} className="flex min-h-10 items-center gap-1.5 rounded-full bg-accent px-4 text-sm font-bold text-white">
+            <button type="button" onClick={toggleMic} className="flex min-h-10 items-center gap-1.5 rounded-full bg-accent px-4 text-sm font-bold text-accent-ink">
               <Square aria-hidden className="size-4" /> Stop
             </button>
           </div>

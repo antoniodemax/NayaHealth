@@ -13,7 +13,7 @@ export const ROUND = "inline-flex size-12 shrink-0 items-center justify-center r
 const ROLE_CHIPS = ["Reception", "Nurse", "Doctor", "Lab", "Accounts", "Patient"];
 const CURRENT = MAIN_STEPS.indexOf("in_analysis");
 
-// Every example below is the same synthetic test, so the page tells one story from three sides.
+// Baraka's full blood count is the same example as the cards beside it; the other two rows are his later steps.
 const PHONE_TESTS = [
   { name: "Full blood count", step: "in_analysis" },
   { name: "Urinalysis", step: "released_to_doctor" },
@@ -119,7 +119,7 @@ export function Hero() {
             </dl>
             <div className="mt-8 flex items-center gap-2 md:mt-auto md:pt-8">
               <Link href="/demo" className={`${PILL_PRIMARY} text-lg`}>Try the demo</Link>
-              <Link href="/demo" aria-label="Try Ask Nimmi in the demo" className={`${ROUND} bg-white text-[#c8102e] hover:bg-white/85`}>
+              <Link href="/demo" aria-label="Try Ask Nimmi in the demo" className={`${ROUND} bg-white text-brand hover:bg-white/85`}>
                 <MessageCircle aria-hidden className="size-6" fill="currentColor" />
               </Link>
             </div>
@@ -156,7 +156,7 @@ export function Hero() {
           </ul>
         </div>
         <div className={CARD}>
-          <h2 className="text-lg font-bold">Running late</h2>
+          <h2 className="text-lg font-bold">Past its usual time</h2>
           <p className="mt-1 text-muted text-pretty">The test has been in its step longer than its usual turnaround time.</p>
           <p className="mt-4"><FlagBadge flag="old" /></p>
         </div>

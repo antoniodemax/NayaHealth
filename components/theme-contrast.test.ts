@@ -1,3 +1,4 @@
+import { execSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
@@ -59,4 +60,13 @@ it("the brand is red", () => {
 
 it("sent back is a different red from the brand", () => {
   expect(resolve("sentback", "light")).not.toBe(resolve("accent", "light"));
+});
+
+it.each(["surface", "surface-raised"])("the deep brand band stands apart from %s in dark", (bg) => {
+  expect(contrast(resolve("brand-deep", "dark"), resolve(bg, "dark"))).toBeGreaterThanOrEqual(1.3);
+});
+
+it("nothing puts white text on the accent, which is pale in dark", () => {
+  const files = execSync("grep -rlE 'bg-accent [^\"`]*text-white|text-white [^\"`]*bg-accent( |\"|`)' app components || true", { encoding: "utf8" });
+  expect(files.trim()).toBe("");
 });

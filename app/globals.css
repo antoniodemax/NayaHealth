@@ -9,7 +9,7 @@
   --brand-strong: #a30d25;
   --brand-light: #e5364b;
   /* Oxblood: the hero panel and footer band. Lifted in dark so it still reads against the page. */
-  --brand-deep: light-dark(#24090f, #33101a);
+  --brand-deep: light-dark(#24090f, #5a1424);
   --brand-gradient: linear-gradient(135deg, var(--brand), var(--brand-light));
   --shadow-brand: 0 8px 24px rgb(200 16 46 / 0.14);
 
