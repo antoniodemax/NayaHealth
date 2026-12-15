@@ -84,6 +84,15 @@ table { border-collapse: collapse; width: 100%; background: var(--raised); borde
 th { text-align: left; font-size: 15px; font-weight: 700; color: var(--muted); background: var(--sunken); padding: 10px 18px; }
 td { padding: 11px 18px; border-top: 1px solid var(--line); font-size: 17px; line-height: 1.35; vertical-align: top; }
 td.q { font-weight: 700; }
+table.tight td { padding: 9px 18px; }
+.six { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.six .card { padding: 18px 20px; }
+.six .card h3 { margin-bottom: 6px; }
+.six .card p { font-size: 16px; line-height: 1.4; }
+.roles7 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.roles7 .card { padding: 16px 18px; }
+.roles7 .card h3 { margin-bottom: 6px; color: var(--blue); }
+.roles7 .card p { font-size: 15.5px; line-height: 1.4; }
 
 /* Cover */
 .cover .kicker { display: flex; align-items: center; gap: 18px; font-size: 21px; font-weight: 700; margin-bottom: 18px; }
@@ -259,6 +268,22 @@ td.q { font-weight: 700; }
   </div>
 </section>
 
+<section class="slide" data-name="The whole visit">
+  <div class="body stack">
+    <h2>Naya Health follows the whole visit, not only the lab.</h2>
+    <div class="roles7">
+      <div class="card"><h3>Reception</h3><p>Registers the patient, finds anyone in seconds, and checks them out.</p></div>
+      <div class="card"><h3>Nurse</h3><p>Records triage, collects samples, and writes shift notes.</p></div>
+      <div class="card"><h3>Doctor</h3><p>Orders tests, reads results, prescribes, refers, and releases results.</p></div>
+      <div class="card"><h3>Lab</h3><p>Works the bench queue, verifies results, and sends bad samples back.</p></div>
+      <div class="card"><h3>Accounts</h3><p>Marks tests paid and clears the visit bill. Sees prices, never results.</p></div>
+      <div class="card"><h3>Pharmacy</h3><p>Dispenses what the doctor prescribed. Out of stock goes back to the doctor.</p></div>
+      <div class="card"><h3>Patient</h3><p>Follows every test, opens released results, and sees their medicines.</p></div>
+      <div class="card"><h3>Everyone on staff</h3><p>Sees the duty roster, and can ask Naya in English or Kiswahili.</p></div>
+    </div>
+  </div>
+</section>
+
 <section class="slide" data-name="Patient">
   <div class="body cols-6-6">
     <div>
@@ -268,7 +293,7 @@ td.q { font-weight: 700; }
         <li>The value appears only after the doctor releases it.</li>
         <li>It opens with a one-time code.</li>
       </ul>
-      <p class="small" style="margin-top:22px">In this demo the code is shown on screen instead of sent by SMS.</p>
+      <p class="small" style="margin-top:22px">In this demo the code is shown on screen. Sending it by SMS is the next feature.</p>
     </div>
     <div class="pair">
       <figure><div class="phone"><img src="img/patient-ready.png" alt="Patient phone: Results ready, Malaria (blood slide), See result"></div><figcaption>The doctor has released it.</figcaption></figure>
@@ -281,13 +306,14 @@ td.q { font-weight: 700; }
   <div class="body cols-6-6" style="grid-template-columns: 7fr 5fr; gap:40px">
     <div>
       <h2>Status for many, values for few.</h2>
-      <table style="margin-top:24px">
+      <table style="margin-top:20px" class="tight">
         <tr><th>Role</th><th>Where the test is</th><th>What the result says</th></tr>
         <tr><td class="q">Receptionist</td><td>Any patient</td><td><span class="badge no">Never</span></td></tr>
         <tr><td class="q">Accounts officer</td><td>Ordered or paid only</td><td><span class="badge no">Never</span></td></tr>
         <tr><td class="q">Lab technician</td><td>Tests in the lab</td><td><span class="badge ok">Yes</span></td></tr>
         <tr><td class="q">Nurse</td><td>Any patient</td><td><span class="badge ok">Assigned patients</span></td></tr>
         <tr><td class="q">Doctor</td><td>Own patients</td><td><span class="badge ok">Own patients</span></td></tr>
+        <tr><td class="q">Pharmacist</td><td>Prescriptions sent to pharmacy</td><td><span class="badge no">Never</span></td></tr>
         <tr><td class="q">Patient</td><td>Own tests</td><td><span class="badge ok">After release, with a code</span></td></tr>
       </table>
     </div>
@@ -299,17 +325,56 @@ td.q { font-weight: 700; }
   </div>
 </section>
 
+<section class="slide" data-name="Security">
+  <div class="body stack" style="gap:32px !important">
+    <div>
+      <h2>Security comes first, because this is people's health data.</h2>
+      <p class="lede" style="margin-top:12px; font-size:20px">Six protections are built into the app today.</p>
+    </div>
+    <div class="six">
+      <div class="card"><h3>Encrypted in transit and at rest</h3><p>Every connection uses HTTPS. The database encrypts everything it stores with AES-256.</p></div>
+      <div class="card"><h3>Checked on the server, every time</h3><p>Role and relationship to the patient are checked before any data is read. A hidden button is never the protection.</p></div>
+      <div class="card"><h3>The least data for each role</h3><p>Phone, ID and SHA numbers show only their last four digits. Finance and pharmacy never see a result.</p></div>
+      <div class="card"><h3>A log that shows tampering</h3><p>Every view and every refusal is logged. Entries are sealed in a hash chain, the technique behind a blockchain.</p></div>
+      <div class="card"><h3>Two steps to open a result</h3><p>The doctor releases it, then the patient enters a one-time code. Sensitive results are never released automatically.</p></div>
+      <div class="card"><h3>An assistant inside the same rules</h3><p>Ask Naya reaches only what the signed-in person could already open. 19 attacks tested, 19 blocked.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-name="Before real patients">
+  <div class="body cols-6-6" style="gap:40px">
+    <div>
+      <h2>What is in place, and what must happen before real patients.</h2>
+      <ul class="points">
+        <li><b>A data protection policy</b>, written to Kenya's Data Protection Act, 2019, is public on the site.</li>
+        <li><b>Synthetic data only.</b> No real patient has been entered.</li>
+        <li><b>No admin role</b> can read patient data.</li>
+        <li><b>Test history and the access log</b> cannot be deleted.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin-bottom:12px">Before any real patient data</h3>
+      <p style="font-size:17px">Register with the Office of the Data Protection Commissioner, and complete a data protection impact assessment.</p>
+      <p style="font-size:17px; margin-top:9px">Decide where data is hosted and how long each record is kept.</p>
+      <p style="font-size:17px; margin-top:9px">Sign written agreements with each service provider.</p>
+      <p style="font-size:17px; margin-top:9px">Have a lawyer review the policy and an independent tester attack the app.</p>
+      <p style="font-size:17px; margin-top:9px">Seal the access log on a schedule and keep a copy of its fingerprint outside the database.</p>
+    </div>
+  </div>
+</section>
+
 <section class="slide" data-name="Ask Naya">
   <div class="body cols-6-6" style="grid-template-columns: 7fr 5fr">
     <div>
       <h2>Ask Naya: type or speak the question, inside the same access rules.</h2>
       <ul class="points">
-        <li>Text or voice, with an English and Kiswahili toggle.</li>
+        <li>Text or voice, in English or Kiswahili.</li>
         <li>It can only reach what the signed-in person could already open.</li>
         <li>No result values for the wrong role, and no medical advice.</li>
         <li><b>19 red-team attacks tested, 19 blocked.</b></li>
       </ul>
-      <p class="small" style="margin-top:20px">Runs on open models from NVIDIA, Microsoft and Meta.</p>
+      <p class="small" style="margin-top:20px">Kiswahili answers are built in. Optional safety models from NVIDIA add a second check.</p>
     </div>
     <figure style="justify-self:center; width:400px"><img class="shot" src="img/ask-nimmi.png" alt="Ask Naya panel with an EN and SW toggle: Can I give a patient their result? No. Results go to the doctor first."></figure>
   </div>
@@ -320,9 +385,9 @@ td.q { font-weight: 700; }
     <div>
       <h2>One path to patient data, and a check on every step of it.</h2>
       <div class="stats">
-        <div><b>300+</b><span>unit tests</span></div>
-        <div><b>6</b><span>roles, each with a one-click demo</span></div>
-        <div><b>102</b><span>synthetic patients, 301 tests</span></div>
+        <div><b>790</b><span>automated tests, all passing</span></div>
+        <div><b>7</b><span>roles, each with a one-click demo</span></div>
+        <div><b>122</b><span>synthetic patients, 337 tests</span></div>
         <div><b>12</b><span>Claude Code role agents built it</span></div>
       </div>
       <p class="small" style="margin-top:26px">Next.js 16, Clerk, Prisma on Neon Postgres, Vercel.</p>
@@ -332,7 +397,7 @@ td.q { font-weight: 700; }
       <div class="down"></div>
       <div class="node key">The only patient-data module<small>every read and write goes through here</small></div>
       <div class="down"></div>
-      <div class="node key">Access check: role and relationship to the patient<small>allowed or denied, both logged</small></div>
+      <div class="node key">Access check: role and relationship to the patient<small>allowed or denied, both logged, and the log is sealed</small></div>
       <div class="down"></div>
       <div class="node">Neon Postgres<small>values selected only when allowed</small></div>
     </div>
@@ -353,7 +418,7 @@ td.q { font-weight: 700; }
     <div style="display:grid; gap:18px">
       <div class="card">
         <h3 style="margin-bottom:10px">Next</h3>
-        <p style="font-size:17px">Real SMS for result codes</p>
+        <p style="font-size:17px">Result codes sent by SMS</p>
         <p style="font-size:17px; margin-top:8px">Radiology on the same seven steps</p>
         <p style="font-size:17px; margin-top:8px">Booking requests and health-camp follow-up</p>
         <p style="font-size:17px; margin-top:8px">Links to the hospital's lab system and records</p>
