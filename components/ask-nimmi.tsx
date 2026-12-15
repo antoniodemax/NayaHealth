@@ -2,7 +2,7 @@
 
 import { BookOpen, MessageCircle, Mic, Pause, Play, Search, Send, ShieldCheck, Square, Volume2, X } from "lucide-react";
 import { useEffect, useRef, useState, useTransition, type FormEvent } from "react";
-import { askNimmi, askNimmiVoice, assistantSetup, speakAnswer, translateToKiswahili } from "@/app/actions";
+import { askNimmi, askNimmiVoice, assistantSetup, speakAnswer } from "@/app/actions";
 import type { Faq } from "@/lib/assistant/faq";
 
 /** `original` keeps the English answer while a Kiswahili translation is shown, so EN can restore it. */
@@ -27,6 +27,7 @@ type RecognitionCtor = new () => Recognition;
 const LOCALE = { en: "en-KE", sw: "sw-KE" } as const;
 const MAX_SECONDS = 30;
 const UNSUPPORTED = "Voice isn't supported in this browser. Type your question instead.";
+const NOT_HEARD = "Naya didn't hear a question. Try again, a little closer to the microphone.";
 const BLOCKED = "Microphone access is blocked. Allow it in your browser settings, or type your question.";
 
 const browserRecognition = () =>
@@ -83,12 +84,13 @@ export function AskNimmi() {
     end.current?.scrollIntoView({ block: "nearest" });
   }, [turns, pending]);
 
+  // Asks again in Kiswahili: the answer is rebuilt from the data, not translated word for word.
   function translate(t: Turn) {
     setTranslating((n) => n + 1);
-    translateToKiswahili({ text: t.answer })
+    askNimmi({ question: t.question, lang: "sw" })
       .then((r) => {
-        if (!(r.ok && r.data)) return setVoiceNote("Some answers couldn't be translated, so they stay in English.");
-        const sw = r.data;
+        if (!(r.ok && r.data.lang === "sw")) return setVoiceNote("Some answers couldn't be translated, so they stay in English.");
+        const sw = r.data.answer;
         // Only if the answer is unchanged since we asked: the user may have switched back to English.
         setTurns((ts) => ts.map((x) => (x.id === t.id && x.answer === t.answer ? { ...x, original: x.answer, answer: sw, lang: "sw" } : x)));
       })
@@ -135,8 +137,10 @@ export function AskNimmi() {
     form.set("lang", lang);
     startTransition(async () => {
       const r = await askNimmiVoice(form);
-      if (r.ok) addTurn(toTurn(r.data.transcript, r, true));
-      else setVoiceNote(r.message);
+      if (r.ok) return addTurn(toTurn(r.data.transcript, r, true));
+      // The server's speech service may be asleep or down: use the browser's recogniser from now on.
+      if (browserRecognition()) setSetup((st) => st && { ...st, speechToText: false });
+      setVoiceNote(r.message);
     });
   }
 
@@ -176,13 +180,21 @@ export function AskNimmi() {
     if (!Ctor) return setVoiceNote(UNSUPPORTED);
     const rec = new Ctor();
     rec.lang = LOCALE[lang];
+    // Some browsers end without a result or an error when they hear nothing; say so rather than go quiet.
+    let settled = false;
     rec.onresult = (e) => {
       const said = e.results[0]?.[0]?.transcript.trim();
+      settled = Boolean(said);
       if (said) ask(said.slice(0, 500), true);
     };
-    rec.onerror = (e) =>
-      setVoiceNote(e.error === "not-allowed" ? BLOCKED : e.error === "no-speech" ? "Naya didn't hear a question. Try again." : UNSUPPORTED);
-    rec.onend = () => setListening(false);
+    rec.onerror = (e) => {
+      settled = true;
+      setVoiceNote(e.error === "not-allowed" ? BLOCKED : e.error === "no-speech" ? NOT_HEARD : UNSUPPORTED);
+    };
+    rec.onend = () => {
+      setListening(false);
+      if (!settled) setVoiceNote(NOT_HEARD);
+    };
     rec.start();
     startListening(() => rec.stop());
   }

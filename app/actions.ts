@@ -2,7 +2,7 @@
 
 import { refresh } from "next/cache";
 import { AccessDenied, readViewer } from "@/lib/access";
-import { answer, translateAnswer } from "@/lib/assistant/agent";
+import { answer } from "@/lib/assistant/agent";
 import { faqFor } from "@/lib/assistant/faq";
 import { speak, transcribe, voiceConfig, VoiceError } from "@/lib/assistant/voice";
 import type { ActionResult } from "@/lib/contract";
@@ -75,11 +75,6 @@ export async function askNimmiVoice(form: FormData) {
       throw error;
     }
   }, false);
-}
-
-/** Kiswahili for an answer already on screen, when the panel switches to SW; null keeps the English. */
-export async function translateToKiswahili(input: { text: string }) {
-  return run(async () => ({ ok: true as const, data: await translateAnswer(String(input.text ?? "")) }), false);
 }
 
 /** Kiswahili voice (mms-tts-swh) for an answer; null when no endpoint is set, so the browser reads it. */

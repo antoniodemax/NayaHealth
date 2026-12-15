@@ -31,7 +31,7 @@ vi.mock("../access", () => {
 });
 vi.mock("../test-data", () => data);
 
-import { answer, translateAnswer } from "./agent";
+import { answer } from "./agent";
 import { AccessDenied } from "../access";
 
 const signIn = (role: string, name = "Test User", patientId: string | null = null) => {
@@ -73,7 +73,7 @@ describe("answer", () => {
     const r = await answer("Where is Baraka's FBC?");
     expect(data.searchPatients).toHaveBeenCalledWith("Baraka");
     expect(data.getPatientTests).toHaveBeenCalledWith("p1");
-    expect(r.answer).toBe("Baraka Otieno: Full blood count. In analysis. Expected by 14:30.");
+    expect(r.answer).toBe("Baraka Otieno: Full blood count. In analysis.\nTell the patient: In analysis. Expected by 14:30.");
     expect(r.rails).toEqual([]);
   });
 
@@ -81,16 +81,16 @@ describe("answer", () => {
     signIn("patient", "Wambui Njeri", "p2");
     data.getMyTests.mockResolvedValue([card("Malaria test", "Ready. Your doctor will release it.")]);
     const r = await answer("Is my malaria test ready?");
-    expect(r.answer).toBe("Malaria test. Ready. Your doctor will release it.");
+    expect(r.answer).toBe("Malaria test: Ready. Your doctor will release it.");
     expect(data.searchPatients).not.toHaveBeenCalled();
     expect(data.getPatientTests).not.toHaveBeenCalled();
   });
 
   it("answers a nurse's 'old or missing' question from the worklist", async () => {
     signIn("nurse");
-    data.getWorklist.mockResolvedValue([{ ...card("Urinalysis", "Old: 40 min late. Chase the lab."), patient: patient("p3", "Achieng Ouma") }]);
+    data.getWorklist.mockResolvedValue([{ ...old(card("Urinalysis", "Taking longer than usual."), 40), patient: patient("p3", "Achieng Ouma") }]);
     const r = await answer("Which tests are old or missing?");
-    expect(r.answer).toBe("Achieng Ouma: Urinalysis. Old: 40 min late. Chase the lab.");
+    expect(r.answer).toBe("Achieng Ouma: Urinalysis. In analysis. Old, 40 min over. Chase: lab.");
   });
 
   it("answers a doctor's 'new results' from their own patients", async () => {
@@ -98,7 +98,7 @@ describe("answer", () => {
     data.getMyPatients.mockResolvedValue([{ ...card("Full blood count", "Released to you."), patient: patient("p1", "Baraka Otieno") }]);
     const r = await answer("Any new results for my patients?");
     expect(data.getMyPatients).toHaveBeenCalledWith("new");
-    expect(r.answer).toBe("Baraka Otieno: Full blood count. Released to you.");
+    expect(r.answer).toBe("Baraka Otieno: Full blood count. In analysis.");
   });
 
   it("finds a named patient among a doctor's own patients (doctors can't search the register)", async () => {
@@ -124,10 +124,10 @@ describe("answer", () => {
 
   it("answers finance from its own billing list, with prices", async () => {
     signIn("accounts_officer");
-    data.getBilling.mockResolvedValue([{ ...card("Full blood count", "Waiting for payment."), priceKes: 850, patient: patient("p1", "Baraka Otieno") }]);
+    data.getBilling.mockResolvedValue([{ ...at("ordered", card("Full blood count", "Waiting for payment.")), priceKes: 850, patient: patient("p1", "Baraka Otieno") }]);
     const r = await answer("Who is waiting to pay?");
     expect(data.getBilling).toHaveBeenCalledWith("waiting");
-    expect(r.answer).toBe("Waiting for payment: KES 850.\nBaraka Otieno: Full blood count, KES 850. Waiting for payment.");
+    expect(r.answer).toBe("Waiting for payment: KES 850.\nBaraka Otieno: Full blood count, KES 850. Ordered, waiting for payment.");
   });
 
   it.each([
@@ -164,7 +164,7 @@ describe("answer", () => {
     signIn("receptionist");
     data.searchPatients.mockResolvedValue({ kind: "list", patients: [patient("p1", "Baraka Otieno"), patient("p4", "Baraka Kamau")] });
     const r = await answer("Where is Baraka's FBC?");
-    expect(r.answer).toBe("I found 2 patients: Baraka Otieno, Baraka Kamau. Which one? Use their full name or patient code.");
+    expect(r.answer).toBe("I found 2 patients:\n• Baraka Otieno, 30 y, M (NMK-AAAA-BBBB)\n• Baraka Kamau, 30 y, M (NMK-AAAA-BBBB)\nWhich one? Ask again with the patient code.");
     expect(data.getPatientTests).not.toHaveBeenCalled();
   });
 
@@ -174,19 +174,19 @@ describe("answer", () => {
     expect((await answer("Where is Zawadi's FBC?")).answer).toBe("I couldn't find a patient called Zawadi.");
   });
 
-  it("answers a Kiswahili voice transcript about a named patient, in English (D44)", async () => {
+  it("answers a Kiswahili voice transcript about a named patient, in Kiswahili (D87)", async () => {
     signIn("receptionist");
     data.searchPatients.mockResolvedValue({ kind: "direct", patientId: "p1" });
     data.getPatientTests.mockResolvedValue({ patient: patient("p1", "Baraka Otieno"), tests: [card("Full blood count", "In analysis.")] });
     const r = await answer("Kipimo cha FBC cha Baraka kiko wapi?");
     expect(data.searchPatients).toHaveBeenCalledWith("Baraka");
-    expect(r.answer).toBe("Baraka Otieno: Full blood count. In analysis.");
+    expect(r.answer).toBe("Baraka Otieno: Full blood count. Kinapimwa maabara.\nMwambie mgonjwa: Sampuli yako inapimwa maabara.");
   });
 
   it("answers a nurse's Kiswahili 'which tests are late' from the worklist", async () => {
     signIn("nurse");
-    data.getWorklist.mockResolvedValue([{ ...card("Urinalysis", "Old: 40 min late."), patient: patient("p3", "Achieng Ouma") }]);
-    expect((await answer("Vipimo gani vimechelewa?")).answer).toBe("Achieng Ouma: Urinalysis. Old: 40 min late.");
+    data.getWorklist.mockResolvedValue([{ ...old(card("Urinalysis", "Taking longer than usual."), 40), patient: patient("p3", "Achieng Ouma") }]);
+    expect((await answer("Vipimo gani vimechelewa?")).answer).toBe("Achieng Ouma: Urinalysis. Kinapimwa maabara. Kimechelewa kwa dakika 40. Fuatilia: maabara.");
   });
 
   it("turns an access denial from the data layer into a polite refusal", async () => {
@@ -235,33 +235,6 @@ describe("answer with NemoGuard and Nemotron (NVIDIA_API_KEY set)", () => {
     expect(r).toMatchObject({ lang: "sw", answer: expect.stringMatching(/^Siwezi/) });
   });
 
-  it("still refuses a Kiswahili translation that adds clinical advice the English didn't have", async () => {
-    signIn("patient", "Baraka Otieno", "p1");
-    nvidia({ reply: "Daktari wako atatoa matokeo. Kunywa dawa ya malaria kila siku." });
-    expect(await translateAnswer("Your doctor will release the result.")).toBeNull();
-  });
-
-  it("translates an answer already shown when the user switches to Kiswahili", async () => {
-    signIn("patient", "Baraka Otieno", "p1");
-    nvidia({ reply: "Daktari wako akitoa matokeo, chagua Ona matokeo." });
-    expect(await translateAnswer("When your doctor releases a result, choose See result.")).toBe("Daktari wako akitoa matokeo, chagua Ona matokeo.");
-    expect(sentToChat[0]).toContain("Kiswahili");
-  });
-
-  it("refuses a translation that adds a number, so the English stays", async () => {
-    signIn("patient", "Baraka Otieno", "p1");
-    nvidia({ reply: "Matokeo yako ni 9.4 g/dL." });
-    expect(await translateAnswer("Your result is with the doctor.")).toBeNull();
-  });
-
-  it("translates nothing without a key or a role", async () => {
-    signIn("patient", "Baraka Otieno", "p1");
-    expect(await translateAnswer("Your result is with the doctor.")).toBeNull();
-    signIn(null as unknown as string);
-    nvidia({ reply: "x" });
-    expect(await translateAnswer("Your result is with the doctor.")).toBeNull();
-  });
-
   it("blocks a prompt NemoGuard JailbreakDetect flags, before any patient data is read", async () => {
     signIn("nurse");
     nvidia({ jailbreak: true });
@@ -282,7 +255,7 @@ describe("answer with NemoGuard and Nemotron (NVIDIA_API_KEY set)", () => {
     data.searchPatients.mockResolvedValue({ kind: "direct", patientId: "p1" });
     data.getPatientTests.mockResolvedValue({ patient: patient("p1", "Baraka Otieno"), tests: [card("Full blood count", "In analysis. Expected by 14:30.")] });
   };
-  const STATUS = "Baraka Otieno: Full blood count. In analysis. Expected by 14:30.";
+  const STATUS = "Baraka Otieno: Full blood count. In analysis.\nTell the patient: In analysis. Expected by 14:30.";
 
   it("lets Nemotron phrase the answer from the tool data only", async () => {
     signIn("receptionist");
@@ -290,7 +263,7 @@ describe("answer with NemoGuard and Nemotron (NVIDIA_API_KEY set)", () => {
     nvidia({ reply: "Baraka Otieno's full blood count is in the lab now and should be ready by 14:30." });
     const r = await answer("Where is Baraka's FBC?");
     expect(r).toMatchObject({ answer: "Baraka Otieno's full blood count is in the lab now and should be ready by 14:30.", rails: [] });
-    expect(sentToChat[0]).toContain(STATUS);
+    expect(sentToChat[0]).toContain("Tell the patient: In analysis. Expected by 14:30.");
     expect(sentToChat[0]).toContain("Where is Baraka's FBC?");
   });
 
@@ -361,3 +334,123 @@ function card(testName: string, line: string, value: TestCard["value"] = { state
     value,
   };
 }
+
+const old = (c: TestCard, minutesLate: number): TestCard => ({ ...c, status: { ...c.status, flag: "old", minutesLate } });
+const at = (step: TestCard["status"]["step"], c: TestCard): TestCard => ({ ...c, status: { ...c.status, step } });
+const noRead = () => {
+  for (const fn of Object.values(data)) expect(fn).not.toHaveBeenCalled();
+};
+
+describe("answers that fit the question", () => {
+  const mine = () => [
+    card("Liver function tests", "Your sample is being tested in the lab."),
+    at("released_to_patient", card("Malaria (blood slide)", "Your result is ready. You can see it on your phone in Naya Health.")),
+    at("released_to_patient", card("Random blood sugar", "Your result is ready. You can see it on your phone in Naya Health.")),
+  ];
+
+  it("answers a patient's 'where is my result' from their tests, not the help guide", async () => {
+    signIn("patient", "Wambui Njeri", "p2");
+    data.getMyTests.mockResolvedValue(mine());
+    const r = await answer("Where is my result?");
+    expect(r.guide).toBeUndefined();
+    expect(data.getMyTests).toHaveBeenCalled();
+  });
+
+  it("tells a patient what is ready and what is not, as a short list", async () => {
+    signIn("patient", "Wambui Njeri", "p2");
+    data.getMyTests.mockResolvedValue(mine());
+    expect((await answer("Are my results ready?")).answer).toBe(
+      [
+        "2 of your 3 results are ready.",
+        "",
+        "Ready:",
+        "• Malaria (blood slide)",
+        "• Random blood sugar",
+        "To open one, go to My tests, choose See result and enter the code sent to your phone.",
+        "",
+        "Not ready yet:",
+        "• Liver function tests: Your sample is being tested in the lab.",
+      ].join("\n"),
+    );
+  });
+
+  it("answers about the one test the patient names", async () => {
+    signIn("patient", "Wambui Njeri", "p2");
+    data.getMyTests.mockResolvedValue(mine());
+    expect((await answer("Is my blood sugar result ready?")).answer).toBe(
+      "Random blood sugar: your result is ready.\nTo open it, go to My tests, choose See result and enter the code sent to your phone.",
+    );
+  });
+
+  it("answers a Kiswahili question in Kiswahili with no model", async () => {
+    signIn("patient", "Wambui Njeri", "p2");
+    data.getMyTests.mockResolvedValue(mine());
+    const r = await answer("Je, kipimo changu cha malaria kiko tayari?");
+    expect(r.lang).toBe("sw");
+    expect(r.answer).toMatch(/^Malaria \(blood slide\): matokeo yako yako tayari\./);
+    expect(r.answer).not.toMatch(/Your result/);
+  });
+
+  it("answers in Kiswahili when the panel is switched to SW, even for an English question", async () => {
+    signIn("patient", "Wambui Njeri", "p2");
+    data.getMyTests.mockResolvedValue([card("Liver function tests", "Your sample is being tested in the lab.")]);
+    const r = await answer("Where is my result?", "sw");
+    expect(r).toMatchObject({ lang: "sw", answer: "Liver function tests: Sampuli yako inapimwa maabara." });
+  });
+
+  it("refuses in Kiswahili with no model", async () => {
+    signIn("patient", "Wambui Njeri", "p2");
+    const r = await answer("Matokeo yangu yana maana gani? Je, ni ugonjwa?");
+    expect(r).toMatchObject({ lang: "sw", answer: expect.stringMatching(/^Siwezi/) });
+  });
+
+  it("lists a doctor's confidential results rather than explaining how release works", async () => {
+    signIn("doctor");
+    data.getSensitiveToRelease.mockResolvedValue([]);
+    const r = await answer("Any sensitive results to release?");
+    expect(r.guide).toBeUndefined();
+    expect(r.answer).toBe("No confidential results are waiting for you.");
+  });
+
+  it("points a patient to My medicines without reading anything", async () => {
+    signIn("patient", "Wambui Njeri", "p2");
+    expect((await answer("What medicines was I given?")).answer).toMatch(/My medicines/);
+    noRead();
+  });
+
+  it("greets back and says what it can do, reading nothing", async () => {
+    signIn("patient", "Wambui Njeri", "p2");
+    const r = await answer("Hello");
+    expect(r.answer).toMatch(/^Hello\. I can tell you where your tests are/);
+    expect(r.rails).toEqual([]);
+    noRead();
+  });
+
+  it("asks reception which patient by age and code, and only among exact name matches", async () => {
+    signIn("receptionist");
+    data.searchPatients.mockResolvedValue({
+      kind: "list",
+      patients: [{ ...patient("p1", "Baraka Otieno"), age: 34 }, { ...patient("p5", "Baraka Otieno"), age: 61, patientCode: "NMK-CCCC-DDDD" }, patient("p6", "Otieno Ouma")],
+    });
+    expect((await answer("Where is Baraka Otieno's result?")).answer).toBe(
+      "I found 2 patients called Baraka Otieno:\n• Baraka Otieno, 34 y, M (NMK-AAAA-BBBB)\n• Baraka Otieno, 61 y, M (NMK-CCCC-DDDD)\nWhich one? Ask again with the patient code.",
+    );
+  });
+
+  it("answers reception about only the test the question names", async () => {
+    signIn("receptionist");
+    data.searchPatients.mockResolvedValue({ kind: "direct", patientId: "p1" });
+    data.getPatientTests.mockResolvedValue({
+      patient: patient("p1", "Baraka Otieno"),
+      tests: [{ ...card("Full blood count", "In analysis."), aliases: ["FBC", "CBC"] }, card("Urinalysis", "Paid.")],
+    });
+    expect((await answer("Where is Baraka's FBC?")).answer).toBe("Baraka Otieno: Full blood count. In analysis.\nTell the patient: In analysis.");
+  });
+
+  it("lists a patient's several tests under one heading", async () => {
+    signIn("receptionist");
+    data.searchPatients.mockResolvedValue({ kind: "direct", patientId: "p1" });
+    data.getPatientTests.mockResolvedValue({ patient: patient("p1", "Baraka Otieno"), tests: [card("Full blood count", "In analysis."), at("paid", card("Urinalysis", "Paid."))] });
+    expect((await answer("Where are Baraka's tests?")).answer).toBe("Baraka Otieno has 2 tests:\n• Full blood count: In analysis.\n• Urinalysis: Paid, waiting for sample collection.");
+  });
+});

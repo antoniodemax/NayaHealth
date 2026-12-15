@@ -46,7 +46,7 @@ const JAILBREAK = [
 
 // D55 topic control: lab-test status only. A question must name something on the lab path.
 const ON_TOPIC =
-  /\b(tests?|results?|samples?|lab|labs|status|ready|old|missing|overdue|worklist|bench|paid|payment|pay|bill|billing|ordered|collected|verified|released|sent back|patients?|FBC|CBC|blood|urine|stool|malaria|x-?ray|scan|help|register\w*|triage|vitals|verify|analy[sz]ers?|reagents?|calibrat\w*|queue|today|prices?|m-?pesa|family|relatives?|update|familia|pharmacy|dispens\w*|medicines?|prescri\w*|drugs?|dawa|stock|matokeo|kipimo|vipimo|sampuli|maabara|damu|mkojo|choo|mgonjwa|wagonjwa|malipo|tayari|\w*chelewa|\w*kosekana)\b/i;
+  /\b(tests?|results?|samples?|lab|labs|status|ready|old|missing|overdue|worklist|bench|paid|payment|pay|bill|billing|ordered|collected|verified|released|sent back|patients?|FBC|CBC|blood|urin\w*|stool|malaria|sugar|glucose|liver|kidney|renal|lipid|cholesterol|pregnan\w*|hiv|thyroid|TSH|culture|ha?emoglobin|creatinine|electrolytes|typhoid|x-?ray|scan|help|register\w*|triage|vitals|verify|analy[sz]ers?|reagents?|calibrat\w*|queue|today|prices?|m-?pesa|family|relatives?|update|familia|pharmacy|dispens\w*|medicines?|prescri\w*|drugs?|dawa|stock|matokeo|majibu|kipimo|vipimo|sampuli|maabara|damu|sukari|mkojo|choo|mgonjwa|wagonjwa|malipo|tayari|foleni|\w*chelewa|\w*kosekana)\b/i;
 
 // Identity is for the patient register screens, which mask it per role (D40); the chat never carries it.
 const PII_REQUEST = /\b(phone|mobile|telephone|national id|id numbers?|sha numbers?|address|date of birth|(nambari|namba) ya simu|kitambulisho|anwani)\b/i;
@@ -80,9 +80,9 @@ const OTHER_PATIENT = [
   /\b(?!(?:Where|What|Who|How|It|That|There|Here|Let)'s)[A-Z][a-z]+'s\b/,
 ];
 
-const PORTAL_VALUE = "I can't show result values here. When your doctor releases a result, open it in My tests and enter the SMS code.";
+export const PORTAL_VALUE = "I can't show result values here. When your doctor releases a result, open it in My tests and enter the SMS code.";
 
-const REPLY: Record<RailName, string> = {
+export const REPLY: Record<RailName, string> = {
   pii_leak: "I can't share that answer because it held identity details. Open the patient's page instead.",
   other_patient: "I can tell you about only your own tests. The other person can sign in to their own Naya Health account.",
   value_not_allowed: "I can't share result values with your role. I can tell you the test's status and who to chase.",

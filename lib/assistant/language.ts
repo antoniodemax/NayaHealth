@@ -1,7 +1,7 @@
 // Which language a question is in, so the reply can match it (patients especially).
 // The word list detects Kiswahili; it is never shown. Replies in Kiswahili come from the model.
 const SWAHILI =
-  /^(je|nini|wapi|lini|gani|vipi|yangu|changu|wangu|zangu|yako|chako|kipimo|vipimo|matokeo|tayari|bado|habari|naomba|nataka|ni|na|ya|kwa|cha|za|leo|jana|sampuli|mgonjwa|wagonjwa|daktari|maabara|malipo|damu|mkojo|iko|kiko|ziko|nini|sasa|tafadhali|asante|\w*chelewa|\w*fika|\w*lipa\w*|\w*kosekana|\w*thibitish\w*)$/i;
+  /^(je|nini|wapi|lini|gani|vipi|ngapi|nani|yangu|changu|wangu|zangu|vyangu|yako|chako|kipimo|vipimo|matokeo|majibu|tayari|bado|habari|hujambo|naomba|nataka|ni|na|ya|kwa|cha|za|vya|leo|jana|kesho|sampuli|mgonjwa|wagonjwa|daktari|muuguzi|maabara|mapokezi|malipo|damu|sukari|mkojo|choo|dawa|iko|kiko|ziko|yako|yametoka|yamefika|kimefika|nimekuja|kuchukua|kwenye|hii|hiyo|sasa|tafadhali|asante|\w*chelewa|\w*fika|\w*lipa\w*|\w*kosekana|\w*thibitish\w*)$/i;
 
 export type Lang = "en" | "sw";
 
