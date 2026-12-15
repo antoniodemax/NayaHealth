@@ -1,11 +1,9 @@
-import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { NimmiLogo } from "@/components/nimmi-logo";
 import { HomeLink } from "@/components/home-link";
 import { FOOTER_DOTS } from "./hero-art";
 
-const REPO = "https://github.com/simpleHacker0893/Nimmi-Front-desk-outreach";
 const WRAP = "mx-auto max-w-6xl px-4 sm:px-6";
 
 const EXPLORE = [
@@ -27,16 +25,6 @@ function FooterColumn({ title, children }: { title: string; children: ReactNode 
   );
 }
 
-function ExternalLink({ href, label, children }: { href: string; label: string; children: ReactNode }) {
-  return (
-    <a href={href} className={FOOTER_LINK}>
-      {children}
-      <ArrowUpRight aria-hidden className="size-4" />
-      <span className="sr-only">({label})</span>
-    </a>
-  );
-}
-
 export function SiteFooter() {
   return (
   <footer className="bg-brand-deep text-white [&_:focus-visible]:outline-white" style={FOOTER_DOTS}>
@@ -55,7 +43,6 @@ export function SiteFooter() {
       </FooterColumn>
       <FooterColumn title="For hospitals">
         <li><Link href="/#hospitals" className={FOOTER_LINK}>Request a pilot</Link></li>
-        <li><ExternalLink href={REPO} label="opens GitHub">Source code</ExternalLink></li>
       </FooterColumn>
     </div>
   </footer>
