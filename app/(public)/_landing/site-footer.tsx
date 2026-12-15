@@ -56,9 +56,6 @@ export function SiteFooter() {
       <FooterColumn title="For hospitals">
         <li><Link href="/#hospitals" className={FOOTER_LINK}>Request a pilot</Link></li>
         <li><ExternalLink href={REPO} label="opens GitHub">Source code</ExternalLink></li>
-        <li>
-          <ExternalLink href={`${REPO}/blob/main/docs/research/hackathon-brief.md`} label="opens GitHub">Hackathon brief</ExternalLink>
-        </li>
       </FooterColumn>
     </div>
   </footer>
