@@ -38,7 +38,7 @@ function ExternalLink({ href, label, children }: { href: string; label: string; 
 
 export function SiteFooter() {
   return (
-  <footer className="bg-brand-navy text-white [&_:focus-visible]:outline-white" style={FOOTER_DOTS}>
+  <footer className="bg-brand-deep text-white [&_:focus-visible]:outline-white" style={FOOTER_DOTS}>
     <h2 className="sr-only">Site links</h2>
     <div className={`${WRAP} grid gap-8 py-12 md:grid-cols-[1.4fr_1fr_1fr]`}>
       <div>

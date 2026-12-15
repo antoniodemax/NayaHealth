@@ -26,7 +26,7 @@ export function DemoCardList({ enabled, notice, loading }: { enabled: boolean; n
               enabled={enabled}
               label={`Open the ${ROLE_LABEL[a.role]} dashboard as ${a.person}`}
               describedBy={`can-${a.userId}${enabled || loading ? "" : " demo-off"}`}
-              className="group flex flex-1 flex-col rounded-lg border border-line bg-raised p-5 text-left transition-[border-color,box-shadow,translate] duration-200 ease-out hover:-translate-y-0.5 hover:border-accent hover:shadow-[var(--gnh-shadow-brand)] aria-disabled:cursor-not-allowed aria-disabled:opacity-70 aria-disabled:hover:translate-y-0 aria-disabled:hover:border-line aria-disabled:hover:shadow-none"
+              className="group flex flex-1 flex-col rounded-lg border border-line bg-raised p-5 text-left transition-[border-color,box-shadow,translate] duration-200 ease-out hover:-translate-y-0.5 hover:border-accent hover:shadow-[var(--shadow-brand)] aria-disabled:cursor-not-allowed aria-disabled:opacity-70 aria-disabled:hover:translate-y-0 aria-disabled:hover:border-line aria-disabled:hover:shadow-none"
             >
               <span className="text-sm font-bold text-accent">{ROLE_LABEL[a.role]}</span>
               <span className="mt-1 text-xl font-bold">{a.person}</span>
@@ -54,7 +54,7 @@ export function DemoGuideList({ enabled }: { enabled: boolean }) {
   return (
     <ul className="mt-10 grid gap-5 md:grid-cols-2">
       {DEMO_ACCOUNTS.map((a) => (
-        <li key={a.userId} className="flex flex-col rounded-xl border border-line bg-raised p-6 shadow-[var(--gnh-shadow-brand)]">
+        <li key={a.userId} className="flex flex-col rounded-xl border border-line bg-raised p-6 shadow-[var(--shadow-brand)]">
           <p className="text-sm font-bold text-accent">{ROLE_LABEL[a.role]}</p>
           <h2 className="mt-1 text-2xl font-bold">{a.person}</h2>
           <p className="mt-2 text-muted text-pretty">{a.can}</p>

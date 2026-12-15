@@ -21,7 +21,7 @@ async function SignedInRedirect() {
   return (
     <Link
       href={home}
-      className="fixed right-4 bottom-4 z-30 inline-flex min-h-11 items-center gap-2 rounded-full bg-accent px-5 font-bold text-accent-ink shadow-[var(--gnh-shadow-brand)]"
+      className="fixed right-4 bottom-4 z-30 inline-flex min-h-11 items-center gap-2 rounded-full bg-accent px-5 font-bold text-accent-ink shadow-[var(--shadow-brand)]"
     >
       Open my dashboard <span aria-hidden>→</span>
     </Link>
@@ -120,7 +120,7 @@ export default function Home({ searchParams }: PageProps<"/">) {
             <div className="md:col-span-7">
               <p className="flex items-center gap-3 font-bold text-ink">
                 The question at every front desk
-                <Pulse gradient className="h-6 w-12 shrink-0 sm:w-28" />
+                <Pulse className="h-6 w-12 shrink-0 sm:w-28" />
               </p>
               <h1 className="mt-4 text-5xl leading-[1] font-extrabold tracking-tight text-balance text-accent lg:text-7xl">
                 Where&apos;s my result?
@@ -130,7 +130,7 @@ export default function Home({ searchParams }: PageProps<"/">) {
                 phone, and flags tests that stall.
               </p>
               <div className="mt-8 grid gap-3 sm:flex">
-                <Link href="/demo" className="inline-flex min-h-12 items-center justify-center rounded-full bg-accent px-7 text-lg font-bold text-accent-ink shadow-[var(--gnh-shadow-brand)] hover:bg-accent-strong">
+                <Link href="/demo" className="inline-flex min-h-12 items-center justify-center rounded-full bg-accent px-7 text-lg font-bold text-accent-ink shadow-[var(--shadow-brand)] hover:bg-accent-strong">
                   Try the demo
                 </Link>
                 <a href="#how" className="inline-flex min-h-12 items-center justify-center rounded-full border-2 border-accent px-7 text-lg font-bold text-accent hover:bg-accent-soft">
@@ -142,7 +142,7 @@ export default function Home({ searchParams }: PageProps<"/">) {
             {/* Soft grey curve with a faint dot texture. Greyscale object, so the current step is the one colour point. */}
             <div className="mx-auto flex w-full max-w-[360px] items-center gap-4 rounded-3xl bg-sunken p-5 sm:p-6 md:col-span-5 md:max-w-none" style={DOTS}>
               <HeroArt />
-              <figure className="min-w-0 flex-1 rounded-2xl border border-line bg-raised p-4 shadow-[var(--gnh-shadow-brand)]">
+              <figure className="min-w-0 flex-1 rounded-2xl border border-line bg-raised p-4 shadow-[var(--shadow-brand)]">
                 <p className="font-bold">Full blood count</p>
                 <p className="text-sm text-muted">Baraka Otieno, 34</p>
                 <div className="mt-3 text-sm">

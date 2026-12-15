@@ -392,12 +392,12 @@ export function AskNimmi() {
           </p>
         )}
         {listening ? (
-          <div role="status" className="flex min-h-12 items-center gap-3 rounded-full border border-pulse/40 bg-sunken pr-1 pl-4">
-            <span aria-hidden className="size-2.5 rounded-full bg-pulse motion-safe:animate-pulse" />
+          <div role="status" className="flex min-h-12 items-center gap-3 rounded-full border border-accent/40 bg-sunken pr-1 pl-4">
+            <span aria-hidden className="size-2.5 rounded-full bg-accent motion-safe:animate-pulse" />
             <span className="flex-1 text-sm font-bold text-ink">
               Listening… <span className="font-normal text-muted tabular-nums">{clock(seconds)} / {clock(MAX_SECONDS)}</span>
             </span>
-            <button type="button" onClick={toggleMic} className="flex min-h-10 items-center gap-1.5 rounded-full bg-pulse px-4 text-sm font-bold text-white">
+            <button type="button" onClick={toggleMic} className="flex min-h-10 items-center gap-1.5 rounded-full bg-accent px-4 text-sm font-bold text-white">
               <Square aria-hidden className="size-4" /> Stop
             </button>
           </div>

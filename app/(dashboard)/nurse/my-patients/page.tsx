@@ -92,7 +92,7 @@ async function OpenVisits() {
       stage: journeyLabel(v.stage, v.outcome),
       lastNote: v.lastNoteAt ? <span className="tabular-nums">{formatDateTime(v.lastNoteAt)}</span> : "None yet",
       due: v.noteDue ? (
-        <span className="inline-flex items-center rounded-md border border-ink bg-brand-gold px-2 py-0.5 text-sm font-bold text-[#172033]">Note due</span>
+        <span className="inline-flex items-center rounded-md border border-ink bg-step-current px-2 py-0.5 text-sm font-bold text-[#172033]">Note due</span>
       ) : (
         "Noted"
       ),

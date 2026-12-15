@@ -1,4 +1,4 @@
-import { useId, type CSSProperties } from "react";
+import type { CSSProperties } from "react";
 
 export const DOTS: CSSProperties = {
   backgroundImage: "radial-gradient(color-mix(in oklab, var(--ink) 7%, transparent) 1px, transparent 1.4px)",
@@ -10,17 +10,10 @@ export const FOOTER_DOTS: CSSProperties = {
   backgroundSize: "16px 16px",
 };
 
-export function Pulse({ className, gradient = false }: { className?: string; gradient?: boolean }) {
-  const id = useId();
+export function Pulse({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 120 32" aria-hidden className={`text-pulse ${className ?? ""}`} fill="none" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-      {gradient && (
-        <linearGradient id={id} x1="0" x2="1" y1="0" y2="0">
-          <stop offset="0" style={{ stopColor: "var(--ok)" }} />
-          <stop offset="1" style={{ stopColor: "var(--pulse)" }} />
-        </linearGradient>
-      )}
-      <path d="M2 18h34l5-9 6 19 7-26 6 22 4-6h54" stroke={gradient ? `url(#${id})` : "currentColor"} />
+    <svg viewBox="0 0 120 32" aria-hidden className={`text-accent ${className ?? ""}`} fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M2 18h34l5-9 6 19 7-26 6 22 4-6h54" />
     </svg>
   );
 }

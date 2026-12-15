@@ -4,63 +4,42 @@
 :root {
   color-scheme: light dark;
 
-  /* Guru Nanak Hospital brand tokens (founder-supplied; approximations until official guidelines arrive). */
-  --gnh-brand-blue: #1237d4;
-  --gnh-brand-blue-strong: #092ab8;
-  --gnh-brand-blue-light: #2d68f5;
-  --gnh-brand-yellow: #ffcc00;
-  --gnh-background: #f7f9fc;
-  --gnh-surface: #ffffff;
-  --gnh-surface-muted: #eff4fa;
-  --gnh-border: #dce4ef;
-  --gnh-text: #172033;
-  --gnh-text-secondary: #526176;
-  --gnh-success: #16845b;
-  --gnh-success-bg: #e8f6ef;
-  --gnh-warning-bg: #fff7e5;
-  --gnh-danger: #c62828;
-  --gnh-danger-bg: #fdecec;
-  --gnh-info-bg: #eaf2ff;
-  --gnh-brand-gradient: linear-gradient(135deg, var(--gnh-brand-blue), var(--gnh-brand-blue-light));
-  --gnh-shadow-brand: 0 8px 24px rgb(18 55 212 / 0.12);
+  /* Nimmi's own palette (D82). Co-branding with the hospital is by name, not by colour. */
+  --brand: #c8102e;
+  --brand-strong: #a30d25;
+  --brand-light: #e5364b;
+  /* Oxblood: the hero panel and footer band. Lifted in dark so it still reads against the page. */
+  --brand-deep: light-dark(#24090f, #33101a);
+  --brand-gradient: linear-gradient(135deg, var(--brand), var(--brand-light));
+  --shadow-brand: 0 8px 24px rgb(200 16 46 / 0.14);
 
-  --brand-blue: var(--gnh-brand-blue);
-  --brand-gold: var(--gnh-brand-yellow);
-  --brand-navy: var(--gnh-brand-blue-strong);
+  --surface: light-dark(#faf7f6, #140b0d);
+  --surface-raised: light-dark(#ffffff, #1f1215);
+  --surface-sunken: light-dark(#f3eeec, #0d0708);
+  --ink: light-dark(#1f1416, #fbf5f5);
+  --muted: light-dark(#5f5053, #b9a9ac);
+  --line: light-dark(#e8dfdc, #38252a);
+  --line-strong: light-dark(#7d6e71, #84696f);
 
-  --surface: light-dark(var(--gnh-background), #0b1226);
-  --surface-raised: light-dark(var(--gnh-surface), #121b36);
-  --surface-sunken: light-dark(var(--gnh-surface-muted), #080d1c);
-  --ink: light-dark(var(--gnh-text), #f5f8ff);
-  /* Supplied --gnh-text-muted (#718096) is 4.0:1 on white, below AA; secondary text is used instead. */
-  --muted: light-dark(var(--gnh-text-secondary), #a9b4c8);
-  --line: light-dark(var(--gnh-border), #24304d);
-  --line-strong: light-dark(#718096, #6b7894);
-
-  --accent: light-dark(var(--gnh-brand-blue), #8fa6ff);
-  --accent-strong: light-dark(var(--gnh-brand-blue-strong), #b3c2ff);
-  --accent-ink: light-dark(#ffffff, #0b1226);
-  --accent-soft: light-dark(var(--gnh-info-bg), #1a2a66);
+  --accent: light-dark(var(--brand), #ff8a96);
+  --accent-strong: light-dark(var(--brand-strong), #ffb3bb);
+  --accent-ink: light-dark(#ffffff, #140b0d);
+  --accent-soft: light-dark(#fdecee, #4a1620);
 
   --step-done: var(--accent);
   /* Yellow is 1.5:1 on white, so it is only ever a fill with an ink edge or ink text. */
-  --step-current: var(--gnh-brand-yellow);
-  --step-todo: light-dark(#718096, #6b7894);
+  --step-current: #ffcc00;
+  --step-todo: light-dark(#7d6e71, #84696f);
 
-  /* Supplied --gnh-warning (#b7791f) is 3.4:1 as text; darkened for text on its own background. */
   --old: light-dark(#9a5d00, #fdb022);
-  --old-soft: light-dark(var(--gnh-warning-bg), #3d2410);
+  --old-soft: light-dark(#fff7e5, #3d2410);
   --missing: light-dark(#6941c6, #b9a6ff);
   --missing-soft: light-dark(#f1edfb, #2a1f4d);
-  --sentback: light-dark(var(--gnh-danger), #ff8fab);
-  --sentback-soft: light-dark(var(--gnh-danger-bg), #3d1020);
-  --ok: light-dark(var(--gnh-success), #5fd3a0);
-  --ok-soft: light-dark(var(--gnh-success-bg), #0f3326);
-
-  /* Clinical red for the ECG pulse motif and small live/vital accents; never for large fills or body text. */
-  --pulse: light-dark(#d62839, #ff6b78);
-  --pulse-soft: light-dark(#fdecee, #3d1218);
-  --pulse-gradient: linear-gradient(90deg, var(--ok), var(--pulse));
+  /* Sent back and errors share this darker, bluer red. With a red brand they are told apart from buttons by form: a soft badge with an icon and a label, never a solid pill. */
+  --sentback: light-dark(#8f1239, #ff8fb8);
+  --sentback-soft: light-dark(#fce8ee, #3d1020);
+  --ok: light-dark(#0f7a52, #5fd3a0);
+  --ok-soft: light-dark(#e8f6ef, #0f3326);
 }
 
 :root[data-theme="light"] { color-scheme: light; }
@@ -80,8 +59,6 @@
   --color-accent-strong: var(--accent-strong);
   --color-ok: var(--ok);
   --color-ok-soft: var(--ok-soft);
-  --color-pulse: var(--pulse);
-  --color-pulse-soft: var(--pulse-soft);
   --color-step-done: var(--step-done);
   --color-step-current: var(--step-current);
   --color-step-todo: var(--step-todo);
@@ -91,9 +68,8 @@
   --color-missing-soft: var(--missing-soft);
   --color-sentback: var(--sentback);
   --color-sentback-soft: var(--sentback-soft);
-  --color-brand-blue: var(--brand-blue);
-  --color-brand-gold: var(--brand-gold);
-  --color-brand-navy: var(--brand-navy);
+  --color-brand: var(--brand);
+  --color-brand-deep: var(--brand-deep);
 
   --font-sans: var(--font-atkinson), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-atkinson-mono), ui-monospace, monospace;
@@ -120,7 +96,7 @@ html { scrollbar-color: var(--line-strong) transparent; }
   body:has(#tabbar) [role="group"][aria-label="Ask Nimmi"] { bottom: calc(5rem + env(safe-area-inset-bottom)); }
 }
 
-dialog::backdrop { background: rgb(9 42 184 / 0.35); }
+dialog::backdrop { background: rgb(36 9 15 / 0.45); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
@@ -129,5 +105,5 @@ dialog::backdrop { background: rgb(9 42 184 / 0.35); }
 /* D74: a field Nimmi filled by voice, until the clinician edits it. Yellow is a fill with an ink edge (D52). */
 [data-voice-filled] {
   border-color: var(--ink);
-  box-shadow: 0 0 0 3px var(--brand-gold);
+  box-shadow: 0 0 0 3px var(--step-current);
 }
