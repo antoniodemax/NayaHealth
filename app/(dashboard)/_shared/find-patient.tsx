@@ -11,7 +11,7 @@ import { PatientPanel } from "../reception/_parts/patient-panel";
 
 export type BasePath = "/reception" | "/nurse";
 
-/** "Where's my result?" (03-ux §4): the search row stays on top; results or the patient panel open under it. */
+/** The front-desk answer screen (03-ux §4): the search row stays on top; results or the patient panel open under it. */
 export function FindPatient({ basePath, searchParams, patientId }: {
   basePath: BasePath;
   searchParams?: Promise<{ q?: string | string[] }>;
@@ -19,7 +19,7 @@ export function FindPatient({ basePath, searchParams, patientId }: {
 }) {
   return (
     <>
-      <h1 className="text-2xl font-bold">Where&apos;s my result?</h1>
+      <h1 className="text-2xl font-bold">Every lab test, accounted for</h1>
       <SearchBox basePath={basePath} />
       <div className="mt-8">
         <Suspense fallback={<PageSkeleton />}>

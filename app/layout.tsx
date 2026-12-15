@@ -12,7 +12,7 @@ const atkinsonMono = Atkinson_Hyperlegible_Mono({ variable: "--font-atkinson-mon
 
 export const metadata: Metadata = {
   title: "Naya Health",
-  description: "Where's my result? Lab test tracking for hospital staff and patients.",
+  description: "Every lab test, accounted for. Lab test tracking for hospital staff and patients.",
 };
 
 // Runs before paint so the theme and sidebar width never flash. Light is the default; "system" must be chosen. Storage may be blocked: try/catch.
