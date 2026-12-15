@@ -12,7 +12,7 @@ export function normaliseCode(q: string): string | null {
   return m ? `NMK-${m[1]}-${m[2]}` : null;
 }
 
-/** A scanned QR opens a patient only if it holds a Nimmi patient code (bare, or inside a link). */
+/** A scanned QR opens a patient only if it holds a Naya Health patient code (bare, or inside a link). */
 export function codeFromQr(raw: string): string | null {
   const m = /NMK-?[0-9A-Z]{4}-?[0-9A-Z]{4}(?![0-9A-Z])/i.exec(raw);
   return m ? normaliseCode(m[0]) : null;

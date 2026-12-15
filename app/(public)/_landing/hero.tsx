@@ -84,7 +84,7 @@ export function Hero() {
         <div className="relative flex flex-col justify-center">
           <h1 className="text-5xl leading-[1.02] font-extrabold tracking-[-0.03em] text-balance sm:text-6xl lg:text-[4.25rem]">Where&apos;s my result?</h1>
           <p className="mt-5 max-w-[40ch] text-lg text-white/90 text-pretty">
-            Nimmi tracks every lab test, from the doctor&apos;s order to the patient&apos;s phone, and flags tests
+            Naya Health tracks every lab test, from the doctor&apos;s order to the patient&apos;s phone, and flags tests
             that stall.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3">

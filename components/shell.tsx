@@ -177,7 +177,7 @@ export function Sidebar({ items, staff, counts, search }: {
         }
       >
         <div className="flex h-14 items-center justify-between border-b border-line px-4 md:hidden">
-          <span className="text-lg font-bold">Nimmi</span>
+          <span className="text-lg font-bold">Naya Health</span>
           <button type="button" onClick={closeDrawer} className="grid size-11 place-items-center rounded-md hover:bg-sunken">
             <X aria-hidden className="size-5" />
             <span className="sr-only">Close menu</span>

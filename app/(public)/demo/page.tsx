@@ -5,7 +5,7 @@ import { DemoCards, DemoGuideList } from "../_landing/demo-cards";
 import { SiteFooter } from "../_landing/site-footer";
 import { SiteHeader } from "../_landing/site-header";
 
-export const metadata: Metadata = { title: "Try every role · Nimmi" };
+export const metadata: Metadata = { title: "Try every role · Naya Health" };
 
 export default function DemoPage({ searchParams }: PageProps<"/demo">) {
   return (

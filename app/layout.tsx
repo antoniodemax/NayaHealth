@@ -11,7 +11,7 @@ const atkinson = Atkinson_Hyperlegible_Next({ variable: "--font-atkinson", subse
 const atkinsonMono = Atkinson_Hyperlegible_Mono({ variable: "--font-atkinson-mono", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Nimmi",
+  title: "Naya Health",
   description: "Where's my result? Lab test tracking for hospital staff and patients.",
 };
 
@@ -25,7 +25,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: prePaint }} />
       </head>
       <body className="flex min-h-full flex-col">
-        <ClerkProvider>
+        {/* Clerk's own title uses the application name set in its dashboard, which is still the old one. */}
+        <ClerkProvider localization={{ signIn: { start: { title: "Sign in to Naya Health" } } }}>
           <ForgetOnSignOut />
           <ToastProvider>{children}</ToastProvider>
         </ClerkProvider>

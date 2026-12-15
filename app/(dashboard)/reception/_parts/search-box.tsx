@@ -175,7 +175,7 @@ function Scanner({ active, onCode }: { active: boolean; onCode: (code: string) =
         const raw = await read();
         const code = raw && codeFromQr(raw);
         if (code) return found.current(code);
-        if (raw) setNote("That QR code isn't a Nimmi patient code.");
+        if (raw) setNote("That QR code isn't a Naya Health patient code.");
         timer = setTimeout(tick, 200);
       };
       void tick();

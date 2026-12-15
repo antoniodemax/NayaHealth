@@ -31,7 +31,7 @@ export async function transcribe(audio: Blob | ArrayBuffer, mime: string, cfg: V
     if (typeof text !== "string") throw new Error("No text in the reply");
     return text.trim();
   } catch (cause) {
-    throw new VoiceError("Nimmi couldn't understand the recording. Try again, or type your question.", { cause });
+    throw new VoiceError("Naya couldn't understand the recording. Try again, or type your question.", { cause });
   }
 }
 
@@ -45,7 +45,7 @@ export async function speak(text: string, cfg: VoiceConfig): Promise<string> {
     if (!type.startsWith("audio/")) throw new Error(`Not audio: ${type}`);
     return `data:${type};base64,${Buffer.from(await res.arrayBuffer()).toString("base64")}`;
   } catch (cause) {
-    throw new VoiceError("Nimmi couldn't read the answer aloud. Try again.", { cause });
+    throw new VoiceError("Naya couldn't read the answer aloud. Try again.", { cause });
   }
 }
 

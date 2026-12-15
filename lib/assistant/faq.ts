@@ -1,6 +1,6 @@
 import type { Role } from "../policy";
 
-// Suggested questions in Ask Nimmi. "ask" goes to the guarded assistant; "help" is a fixed how-to answer
+// Suggested questions in Ask Naya. "ask" goes to the guarded assistant; "help" is a fixed how-to answer
 // shown without any model call, so it can't drift from how the app works.
 export type Faq = { kind: "ask"; question: string; answer?: undefined } | { kind: "help"; question: string; answer: string };
 
@@ -55,7 +55,7 @@ const FAQ: Record<Role, Faq[]> = {
     ask("Matokeo yangu ya damu yako tayari?"),
     help("How do I open my result?", "When your doctor releases a result, choose See result and enter the one-time code sent to your phone."),
     help("Why is my test taking long?", "Some tests take longer, and sometimes a new sample is needed. If a test says Old, the hospital is already checking on it."),
-    help("Can Nimmi explain my result?", "No. Your doctor will explain what your result means and what happens next."),
+    help("Can Naya explain my result?", "No. Your doctor will explain what your result means and what happens next."),
     help("Who can see my results?", "Only your doctor and the nurses caring for you. Reception and finance see where a test is, never what it shows. Every look at your record is logged."),
   ],
 };

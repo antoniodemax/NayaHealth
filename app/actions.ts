@@ -68,7 +68,7 @@ export async function askNimmiVoice(form: FormData) {
   return run(async () => {
     try {
       const transcript = (await transcribe(audio, audio.type, voiceConfig())).slice(0, 500);
-      if (!transcript) return voiceFailed("Nimmi didn't hear a question. Try again, or type it.");
+      if (!transcript) return voiceFailed("Naya didn't hear a question. Try again, or type it.");
       return { ok: true as const, data: { transcript, ...(await answer(transcript, form.get("lang") === "sw" ? "sw" : "en")) } };
     } catch (error) {
       if (error instanceof VoiceError) return voiceFailed(error.message);
@@ -103,7 +103,7 @@ export async function amendResult(input: { labTestId: string; value: string; uni
   );
 }
 
-// What the Ask Nimmi panel needs on open: which voice engines are set up, and the viewer's suggested questions.
+// What the Ask Naya panel needs on open: which voice engines are set up, and the viewer's suggested questions.
 export async function assistantSetup() {
   const { asrUrl, ttsUrl, token } = voiceConfig();
   const role = (await readViewer())?.role ?? null;

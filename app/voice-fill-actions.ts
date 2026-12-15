@@ -31,7 +31,7 @@ export async function transcribeForFill(form: FormData) {
   if (!(audio instanceof Blob)) return failed("No audio was recorded. Try again.");
   try {
     const transcript = (await transcribe(audio, audio.type, voiceConfig())).slice(0, MAX_TRANSCRIPT);
-    return transcript ? { ok: true as const, transcript } : failed("Nimmi didn't hear anything. Try again.");
+    return transcript ? { ok: true as const, transcript } : failed("Naya didn't hear anything. Try again.");
   } catch (error) {
     if (error instanceof VoiceError) return failed(error.message);
     throw error;
@@ -42,6 +42,6 @@ export async function transcribeForFill(form: FormData) {
 export async function extractFields(kind: FillKind, transcript: string) {
   if (!(await allowed(kind))) return failed("Voice fill isn't available for this form.");
   const said = String(transcript ?? "").trim().slice(0, MAX_TRANSCRIPT);
-  if (!said) return failed("Nimmi didn't hear anything. Try again.");
+  if (!said) return failed("Naya didn't hear anything. Try again.");
   return { ok: true as const, transcript: said, ...(await extract(kind, said, modelConfig())) };
 }

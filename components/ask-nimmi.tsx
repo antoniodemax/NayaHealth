@@ -181,7 +181,7 @@ export function AskNimmi() {
       if (said) ask(said.slice(0, 500), true);
     };
     rec.onerror = (e) =>
-      setVoiceNote(e.error === "not-allowed" ? BLOCKED : e.error === "no-speech" ? "Nimmi didn't hear a question. Try again." : UNSUPPORTED);
+      setVoiceNote(e.error === "not-allowed" ? BLOCKED : e.error === "no-speech" ? "Naya didn't hear a question. Try again." : UNSUPPORTED);
     rec.onend = () => setListening(false);
     rec.start();
     startListening(() => rec.stop());
@@ -254,9 +254,9 @@ export function AskNimmi() {
   // One launcher for both ways in: type or talk.
   if (!open)
     return (
-      <div role="group" aria-label="Ask Nimmi" className="fixed right-4 bottom-4 z-30 flex items-center rounded-full bg-accent text-accent-ink shadow-lg">
+      <div role="group" aria-label="Ask Naya" className="fixed right-4 bottom-4 z-30 flex items-center rounded-full bg-accent text-accent-ink shadow-lg">
         <button type="button" onClick={() => setOpen(true)} className="flex min-h-12 items-center gap-2 rounded-l-full pr-3 pl-5 font-bold hover:bg-accent-strong">
-          <MessageCircle aria-hidden className="size-5" /> Ask Nimmi
+          <MessageCircle aria-hidden className="size-5" /> Ask Naya
         </button>
         <span aria-hidden className="h-6 w-px bg-accent-ink/30" />
         <button
@@ -265,7 +265,7 @@ export function AskNimmi() {
             listenOnOpen.current = true;
             setOpen(true);
           }}
-          aria-label="Ask Nimmi by voice"
+          aria-label="Ask Naya by voice"
           title="Ask by voice"
           className="grid min-h-12 min-w-12 place-items-center rounded-r-full pr-1 hover:bg-accent-strong"
         >
@@ -279,12 +279,12 @@ export function AskNimmi() {
 
   return (
     <section
-      aria-label="Ask Nimmi"
+      aria-label="Ask Naya"
       className="fixed inset-x-2 bottom-2 z-30 flex max-h-[80vh] flex-col rounded-xl border border-line bg-raised shadow-xl sm:inset-x-auto sm:right-4 sm:bottom-4 sm:w-[26rem]"
     >
       <header className="flex items-center gap-3 border-b border-line py-2 pr-2 pl-4">
         <div className="min-w-0">
-          <h2 className="font-bold text-ink">Ask Nimmi</h2>
+          <h2 className="font-bold text-ink">Ask Naya</h2>
           <p className="text-sm text-muted">Your role&apos;s assistant · English or Kiswahili</p>
         </div>
         <div role="group" aria-label="Voice language" className="ml-auto flex rounded-full border border-line p-0.5 text-sm">
@@ -309,7 +309,7 @@ export function AskNimmi() {
             stopReading();
             setOpen(false);
           }}
-          aria-label="Close Ask Nimmi"
+          aria-label="Close Ask Naya"
           className="grid size-11 place-items-center rounded-md hover:bg-sunken"
         >
           <X aria-hidden className="size-5" />
@@ -369,7 +369,7 @@ export function AskNimmi() {
         )}
         {pending && (
           <li className="text-muted" role="status">
-            Nimmi is checking…
+            Naya is checking…
           </li>
         )}
         <li ref={end} aria-hidden />

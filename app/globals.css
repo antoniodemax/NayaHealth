@@ -4,7 +4,7 @@
 :root {
   color-scheme: light dark;
 
-  /* Nimmi's own palette (D82). Co-branding with the hospital is by name, not by colour. */
+  /* Naya Health's own palette (D82). Co-branding with the hospital is by name, not by colour. */
   --brand: #097480;
   --brand-strong: #075c66;
   /* Too pale for white text: only for gradient ends and marks that carry no text. */
@@ -107,7 +107,7 @@ html { scrollbar-color: var(--line-strong) transparent; }
 /* Patient bottom tab bar sits over the page on phones; keep content clear of it. */
 @media (max-width: 767px) {
   body:has(#tabbar) main { padding-bottom: 9rem; }
-  body:has(#tabbar) [role="group"][aria-label="Ask Nimmi"] { bottom: calc(5rem + env(safe-area-inset-bottom)); }
+  body:has(#tabbar) [role="group"][aria-label="Ask Naya"] { bottom: calc(5rem + env(safe-area-inset-bottom)); }
 }
 
 dialog::backdrop { background: rgb(6 38 44 / 0.45); }
@@ -116,7 +116,7 @@ dialog::backdrop { background: rgb(6 38 44 / 0.45); }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
 
-/* D74: a field Nimmi filled by voice, until the clinician edits it. Yellow is a fill with an ink edge (D52). */
+/* D74: a field Naya filled by voice, until the clinician edits it. Yellow is a fill with an ink edge (D52). */
 [data-voice-filled] {
   border-color: var(--ink);
   box-shadow: 0 0 0 3px var(--step-current);

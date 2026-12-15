@@ -53,7 +53,7 @@ const ACCESS = [
   { role: "Patient", step: "Own tests", value: "After the doctor releases them" },
 ];
 
-// Nimmi has no real users yet (PRODUCT.md: no invented testimonials), so these are labelled design scenarios.
+// Naya Health has no real users yet (PRODUCT.md: no invented testimonials), so these are labelled design scenarios.
 const SCENARIOS = [
   {
     who: "Wanjiru, reception",
@@ -73,7 +73,7 @@ const SCENARIOS = [
 ];
 
 const FAQ = [
-  { q: "Is this real patient data?", a: "No. Every patient, test and result on this site is synthetic. Nimmi has no real users yet." },
+  { q: "Is this real patient data?", a: "No. Every patient, test and result on this site is synthetic. Naya Health has no real users yet." },
   {
     q: "Who can see my result?",
     a: "Your doctor and the care team assigned to you, the lab while it records and verifies it, and you once your doctor releases it. Reception and accounts only see the step.",
@@ -82,7 +82,7 @@ const FAQ = [
     q: "How does a patient start?",
     a: "Sign in with your phone or email, then link your record with the patient code on your card and the last 4 digits of the phone number you gave the hospital.",
   },
-  { q: "Do patients need to install an app?", a: "No. Nimmi opens in the phone's browser and is built to stay light on slow mobile data." },
+  { q: "Do patients need to install an app?", a: "No. Naya Health opens in the phone's browser and is built to stay light on slow mobile data." },
   { q: "Are real text messages sent?", a: "Not in this demo. The one-time code that opens a result is shown on screen instead." },
   { q: "Which languages does it use?", a: "English for now. A Kiswahili voice assistant is planned." },
 ];
@@ -261,7 +261,7 @@ export default function Home({ searchParams }: PageProps<"/">) {
             ))}
           </div>
           <p className="mt-3 text-xs text-muted">
-            Photographs are illustrative; the people shown are not Nimmi users. Lab and nurse: Isaiah Maghanga,{" "}
+            Photographs are illustrative; the people shown are not Naya Health users. Lab and nurse: Isaiah Maghanga,{" "}
             <a href="https://commons.wikimedia.org/wiki/File:Lab_Technician.jpg" className="underline">Wikimedia</a>{" "}
             <a href="https://commons.wikimedia.org/wiki/File:The_Nurse.jpg" className="underline">Commons</a>,{" "}
             <a href="https://creativecommons.org/licenses/by-sa/4.0" className="underline">CC BY-SA 4.0</a>, cropped. Doctor and
@@ -280,7 +280,7 @@ export default function Home({ searchParams }: PageProps<"/">) {
         <Section
           id="scenarios"
           title="Illustrative scenarios from the pilot design"
-          intro="Nimmi has no real users yet. These are the moments it is designed for, not quotes from real people."
+          intro="Naya Health has no real users yet. These are the moments it is designed for, not quotes from real people."
         >
           <ul className="mt-8 grid gap-4 md:grid-cols-3">
             {SCENARIOS.map((s) => (
@@ -325,10 +325,10 @@ export default function Home({ searchParams }: PageProps<"/">) {
           <div className="grid gap-10 rounded-[2rem] bg-accent-soft p-6 sm:p-10 md:grid-cols-[1fr_1.4fr]">
             <div>
               <h2 id="hospitals-title" className="text-3xl leading-[1.08] font-bold tracking-tight text-balance md:text-4xl">
-                For hospitals: bring Nimmi to yours
+                For hospitals: bring Naya Health to yours
               </h2>
               <p className="mt-4 max-w-[45ch] text-ink/80">
-                Nimmi starts with one pilot hospital. Setting it up for other hospitals is on our roadmap. Leave a
+                Naya Health starts with one pilot hospital. Setting it up for other hospitals is on our roadmap. Leave a
                 contact and we will call you about a pilot.
               </p>
               <p className="mt-3 max-w-[45ch] text-sm text-ink/80">We only ask for a contact. Please don&apos;t send patient details.</p>
