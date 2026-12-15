@@ -71,6 +71,12 @@
   --color-brand: var(--brand);
   --color-brand-deep: var(--brand-deep);
 
+  /* Landing only. Used behind motion-safe:, because the reduced-motion rule below shortens durations, which would make an infinite loop flicker rather than stop. */
+  --animate-marquee: marquee 45s linear infinite;
+  --animate-turn: turn 28s linear infinite;
+  @keyframes marquee { to { translate: -50% 0; } }
+  @keyframes turn { to { rotate: 360deg; } }
+
   --font-sans: var(--font-atkinson), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-atkinson-mono), ui-monospace, monospace;
 }
