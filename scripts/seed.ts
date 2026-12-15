@@ -998,7 +998,7 @@ async function main() {
 
   await prisma.$transaction(async (tx) => {
     await tx.$executeRawUnsafe(
-      `TRUNCATE "DutyShift", "NursingNote", "AccessLog", "AccessGrant", "ResultCode", "MedicationLine", "Prescription", "DoctorReport", "Referral", "Triage", "TestEvent", "LabTest", "StaffAssignment", "Visit", "TestType", "Patient" CASCADE`);
+      `TRUNCATE "DutyShift", "NursingNote", "AccessLog", "AuditBlock", "AccessGrant", "ResultCode", "MedicationLine", "Prescription", "DoctorReport", "Referral", "Triage", "TestEvent", "LabTest", "StaffAssignment", "Visit", "TestType", "Patient" CASCADE`);
     const types = await tx.testType.createManyAndReturn({ data: TEST_TYPES, select: { id: true, canonicalName: true } });
     const typeId = new Map(types.map((t) => [t.canonicalName, t.id]));
     await tx.patient.createMany({ data: patients });

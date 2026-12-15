@@ -12,6 +12,7 @@ const EXPLORE = [
   { href: "/#how", label: "How it works" },
   { href: "/#privacy", label: "Privacy" },
   { href: "/#roles", label: "Roles" },
+  { href: "/data-protection", label: "Data protection policy" },
   { href: "/demo", label: "Try the demo" },
 ];
 

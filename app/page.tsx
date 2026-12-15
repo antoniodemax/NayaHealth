@@ -95,7 +95,7 @@ const DESK = [
 ];
 
 const PRIVACY = [
-  { Icon: ScrollText, title: "Every view is logged.", text: "Who opened what, and when, including attempts that were refused." },
+  { Icon: ScrollText, title: "Every view is logged.", text: "Who opened what, and when, including attempts that were refused. Sealed entries sit in a tamper-evident chain." },
   { Icon: FileLock2, title: "No admin can read results.", text: "There is no role above the access rules." },
   { Icon: EyeOff, title: "Sensitive tests stay private.", text: "Outside the care team they show only as “Confidential test”." },
 ];
@@ -171,7 +171,8 @@ export default function Home({ searchParams }: PageProps<"/">) {
           <div>
             <h2 id="privacy-title" className={H2}>Privacy by design: status for many, values for few</h2>
             <p className="mt-3 max-w-[46ch] text-muted text-pretty">
-              Knowing where a test is helps many people. The result itself belongs to the patient and their care team.
+              Knowing where a test is helps many people. The result itself belongs to the patient and their care team.{" "}
+              <Link href="/data-protection" className="font-bold text-accent underline">Read the data protection policy</Link>
             </p>
             <ul className="mt-6 space-y-3">
               {PRIVACY.map(({ Icon, title, text }) => (

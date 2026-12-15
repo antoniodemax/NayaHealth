@@ -374,6 +374,18 @@ model AccessLog {
   @@index([actorUserId, at])
 }
 
+/// One sealed block of the access-log hash chain (D86, lib/audit-chain.ts). Hashes and counts only.
+model AuditBlock {
+  index       Int      @id
+  prevHash    String
+  entriesHash String
+  entryCount  Int
+  lastEntryId String
+  lastAt      DateTime
+  hash        String   @unique
+  sealedAt    DateTime @default(now())
+}
+
 /// Simulated SMS one-time code for viewing a released result (D30, D42: 6 digits, 10 min, 5 attempts).
 model ResultCode {
   id        String    @id @default(cuid())

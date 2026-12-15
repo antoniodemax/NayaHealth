@@ -182,6 +182,7 @@ export const NAV: Record<Role, NavItem[]> = {
     { href: "/reception/register", label: "Register a patient", icon: "UserPlus" },
     { href: "/reception/visits", label: "Visits & checkout", icon: "DoorOpen" },
     { href: "/roster", label: "Duty roster", icon: "CalendarClock" },
+    { href: "/audit", label: "Access log chain", icon: "ShieldCheck" },
   ],
   nurse: [
     { href: "/nurse", label: "Find a patient", icon: "Search" },
@@ -193,6 +194,7 @@ export const NAV: Record<Role, NavItem[]> = {
     { href: "/nurse/triage", label: "Triage", icon: "Stethoscope" },
     { href: "/nurse/visits", label: "Visits & checkout", icon: "DoorOpen" },
     { href: "/roster", label: "Duty roster", icon: "CalendarClock" },
+    { href: "/audit", label: "Access log chain", icon: "ShieldCheck" },
   ],
   lab_technician: [
     { href: "/lab", label: "Bench queue", icon: "FlaskConical" },
@@ -200,6 +202,7 @@ export const NAV: Record<Role, NavItem[]> = {
     { href: "/lab/sent-back", label: "Sent back", icon: "Undo2" },
     { href: "/lab/by-test", label: "Browse by test", icon: "Layers" },
     { href: "/roster", label: "Duty roster", icon: "CalendarClock" },
+    { href: "/audit", label: "Access log chain", icon: "ShieldCheck" },
   ],
   doctor: [
     { href: "/doctor", label: "New results", icon: "Inbox" },
@@ -207,17 +210,20 @@ export const NAV: Record<Role, NavItem[]> = {
     { href: "/doctor/patients", label: "My patients", icon: "Users" },
     { href: "/doctor/queue", label: "Waiting to see me", icon: "ClipboardList" },
     { href: "/roster", label: "Duty roster", icon: "CalendarClock" },
+    { href: "/audit", label: "Access log chain", icon: "ShieldCheck" },
   ],
   accounts_officer: [
     { href: "/accounts", label: "Waiting for payment", icon: "Receipt" },
     { href: "/accounts/paid-today", label: "Paid today", icon: "Check" },
     { href: "/accounts/visits", label: "Visits to clear", icon: "Wallet" },
     { href: "/roster", label: "Duty roster", icon: "CalendarClock" },
+    { href: "/audit", label: "Access log chain", icon: "ShieldCheck" },
   ],
   pharmacist: [
     { href: "/pharmacy", label: "Pharmacy queue", icon: "Pill" },
     { href: "/pharmacy/dispensed", label: "Dispensed today", icon: "Check" },
     { href: "/roster", label: "Duty roster", icon: "CalendarClock" },
+    { href: "/audit", label: "Access log chain", icon: "ShieldCheck" },
   ],
   patient: [
     { href: "/patient", label: "My tests", icon: "List" },
