@@ -2,7 +2,8 @@ import { ChevronDown, EyeOff, FileLock2, MessageSquareQuote, ScrollText, Search,
 import Link from "next/link";
 import { Suspense, type ReactNode } from "react";
 import { DemoCardList, DemoCards } from "@/app/(public)/_landing/demo-cards";
-import { BRAND_PANEL, CARD, DoctorPhone, Hero, PatientPhone, PILL_PRIMARY, ReceptionPhone, WRAP } from "@/app/(public)/_landing/hero";
+import { BRAND_PANEL, CARD, DoctorPhone, Hero, PatientPhone, PILL_VITAL, ReceptionPhone, WRAP } from "@/app/(public)/_landing/hero";
+import { Capsule, SampleTube, Tablet } from "@/app/(public)/_landing/medical-art";
 import { StepsStrip } from "@/app/(public)/_landing/steps-strip";
 import { PilotForm } from "@/app/(public)/_landing/pilot-form";
 import { SiteHeader } from "@/app/(public)/_landing/site-header";
@@ -120,10 +121,13 @@ export default function Home({ searchParams }: PageProps<"/">) {
 
       <main id="main" className="flex-1 overflow-x-clip">
         <Hero />
+        <StepsStrip />
 
         <section id="desk" aria-labelledby="desk-title" className={`scroll-mt-20 ${WRAP} grid items-center gap-12 py-12 md:py-16 lg:grid-cols-2`}>
           <div className="relative mx-auto w-full max-w-md pb-8 pl-8">
             <span aria-hidden className="absolute bottom-0 left-0 h-40 w-44 rounded-[2.5rem] rounded-tr-none bg-ink" />
+            <Capsule className="absolute -top-6 -right-4 z-10 w-28 rotate-[24deg]" />
+            <Tablet className="absolute right-6 -bottom-2 z-10 w-12" />
             <div className="relative rounded-[2.5rem] rounded-tl-none bg-[linear-gradient(160deg,var(--brand)_0%,var(--brand-light)_100%)] p-6 sm:p-8">
               <figure className="rounded-3xl bg-raised p-5 text-ink shadow-[0_24px_50px_rgb(0_0_0/0.25)]">
                 <p className="font-bold">Full blood count</p>
@@ -195,7 +199,9 @@ export default function Home({ searchParams }: PageProps<"/">) {
         </section>
 
         <section id="how" aria-labelledby="how-title" className={`scroll-mt-20 ${WRAP} py-12 md:py-16`}>
-          <div className={`${BRAND_PANEL} overflow-hidden px-6 pt-10 sm:px-10 sm:pt-14`}>
+          <div className={`${BRAND_PANEL} relative overflow-hidden px-6 pt-10 sm:px-10 sm:pt-14`}>
+            <SampleTube className="absolute top-8 left-8 hidden w-8 rotate-[-16deg] lg:block" />
+            <Capsule className="absolute top-10 right-10 hidden w-24 rotate-[18deg] lg:block" />
             <h2 id="how-title" className={`mx-auto max-w-[22ch] text-center ${H2}`}>How it works: seven steps, one answer</h2>
             <p className="mx-auto mt-3 max-w-[52ch] text-center text-white/90 text-pretty">
               Each test moves through the same steps. Whoever does the work moves the test, so the step is always current.
@@ -232,7 +238,7 @@ export default function Home({ searchParams }: PageProps<"/">) {
               </dd>
             </div>
           </dl>
-          <p className="mt-8 text-center"><Link href="/demo" className={PILL_PRIMARY}>Try the demo</Link></p>
+          <p className="mt-8 text-center"><Link href="/demo" className={PILL_VITAL}>Try the demo</Link></p>
         </section>
 
         <Section id="roles" title="Who it helps" intro="Every role gets its own screen, opened on the question that role is asked most.">
@@ -307,7 +313,6 @@ export default function Home({ searchParams }: PageProps<"/">) {
         </section>
       </main>
 
-      <StepsStrip />
       <SiteFooter />
     </>
   );

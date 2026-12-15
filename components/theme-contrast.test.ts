@@ -72,3 +72,12 @@ it("nothing puts white text on the accent, which is pale in dark", () => {
   const files = execSync("grep -rlE 'bg-accent [^\"`]*text-white|text-white [^\"`]*bg-accent( |\"|`)' app components || true", { encoding: "utf8" });
   expect(files.trim()).toBe("");
 });
+
+// The landing page's second colour: fills only (a button, pills, icon tiles), always under white.
+it("the vital red is red and carries white text", () => {
+  const vital = resolve("vital", "light");
+  const h = hue(vital);
+  expect(h >= 345 || h <= 10).toBe(true);
+  expect(contrast("#ffffff", vital)).toBeGreaterThanOrEqual(4.5);
+  expect(contrast("#ffffff", resolve("vital-strong", "light"))).toBeGreaterThanOrEqual(4.5);
+});

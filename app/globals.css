@@ -12,6 +12,9 @@
   /* Deep teal: the footer band. Lifted in dark so it still reads against the page. */
   --brand-deep: light-dark(#06262c, #0f4a55);
   --brand-gradient: linear-gradient(135deg, var(--brand), var(--brand-light));
+  /* Landing accent: the red of a capsule or a blood sample. Fills under white only, never text on the page, so it can't be read as an error. */
+  --vital: #d62839;
+  --vital-strong: #b81f2f;
   --shadow-brand: 0 8px 24px rgb(9 116 128 / 0.14);
 
   --surface: light-dark(#f5f9fa, #081417);
@@ -71,12 +74,16 @@
   --color-brand: var(--brand);
   --color-brand-strong: var(--brand-strong);
   --color-brand-deep: var(--brand-deep);
+  --color-vital: var(--vital);
+  --color-vital-strong: var(--vital-strong);
 
   /* Landing only. Used behind motion-safe:, because the reduced-motion rule below shortens durations, which would make an infinite loop flicker rather than stop. */
   --animate-marquee: marquee 45s linear infinite;
   --animate-turn: turn 28s linear infinite;
+  --animate-drift: drift 7s ease-in-out infinite alternate;
   @keyframes marquee { to { translate: -50% 0; } }
   @keyframes turn { to { rotate: 360deg; } }
+  @keyframes drift { to { translate: 0 -10px; } }
 
   --font-sans: var(--font-atkinson), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-atkinson-mono), ui-monospace, monospace;
