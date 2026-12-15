@@ -1,14 +1,18 @@
 import { ChevronDown, EyeOff, FileLock2, MessageSquareQuote, ScrollText, Search, Smartphone, TriangleAlert } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { Suspense, type ReactNode } from "react";
 import { DemoCardList, DemoCards } from "@/app/(public)/_landing/demo-cards";
 import { BRAND_PANEL, CARD, DoctorPhone, Hero, PatientPhone, PILL_VITAL, ReceptionPhone, WRAP } from "@/app/(public)/_landing/hero";
-import { Capsule, SampleTube, Tablet } from "@/app/(public)/_landing/medical-art";
+import { Capsule, SampleTube } from "@/app/(public)/_landing/medical-art";
 import { StepsStrip } from "@/app/(public)/_landing/steps-strip";
 import { PilotForm } from "@/app/(public)/_landing/pilot-form";
 import { SiteHeader } from "@/app/(public)/_landing/site-header";
 import { SiteFooter } from "@/app/(public)/_landing/site-footer";
 import { FlagBadge, MAIN_STEPS, STEP_META } from "@/components/status-badge";
+import doctorAndPatient from "@/public/photos/doctor-and-patient.jpg";
+import labTechnician from "@/public/photos/lab-technician.jpg";
+import nurse from "@/public/photos/nurse.jpg";
 import { StepTracker } from "@/components/step-tracker";
 import { WelcomeToast } from "@/components/welcome-toast";
 import { readViewer } from "@/lib/access";
@@ -124,20 +128,23 @@ export default function Home({ searchParams }: PageProps<"/">) {
         <StepsStrip />
 
         <section id="desk" aria-labelledby="desk-title" className={`scroll-mt-20 ${WRAP} grid items-center gap-12 py-12 md:py-16 lg:grid-cols-2`}>
-          <div className="relative mx-auto w-full max-w-md pb-8 pl-8">
-            <span aria-hidden className="absolute bottom-0 left-0 h-40 w-44 rounded-[2.5rem] rounded-tr-none bg-ink" />
-            <Capsule className="absolute -top-6 -right-4 z-10 w-28 rotate-[24deg]" />
-            <Tablet className="absolute right-6 -bottom-2 z-10 w-12" />
-            <div className="relative rounded-[2.5rem] rounded-tl-none bg-[linear-gradient(160deg,var(--brand)_0%,var(--brand-light)_100%)] p-6 sm:p-8">
-              <figure className="rounded-3xl bg-raised p-5 text-ink shadow-[0_24px_50px_rgb(0_0_0/0.25)]">
-                <p className="font-bold">Full blood count</p>
-                <p className="text-sm text-muted">Baraka Otieno, 34</p>
-                <div className="mt-4 text-sm">
-                  <StepTracker current="in_analysis" orientation="vertical" />
-                </div>
-                <figcaption className="border-t border-line pt-2 text-xs text-muted">Example, synthetic data.</figcaption>
-              </figure>
-            </div>
+          <div className="relative mx-auto w-full max-w-lg lg:pb-10">
+            <Image
+              src={doctorAndPatient}
+              alt="A doctor in blue scrubs talks with a smiling patient while holding a tablet."
+              placeholder="blur"
+              sizes="(min-width: 1024px) 26rem, 100vw"
+              className="aspect-[4/5] w-full rounded-[2.5rem] rounded-tl-none object-cover object-[66%_center] lg:w-[68%]"
+            />
+            <Capsule className="absolute -top-5 left-6 z-10 w-24 rotate-[-24deg]" />
+            <figure className="relative mx-4 -mt-24 rounded-3xl bg-raised p-5 text-ink shadow-[0_24px_50px_rgb(0_0_0/0.25)] lg:absolute lg:right-0 lg:bottom-0 lg:mx-0 lg:mt-0 lg:w-60">
+              <p className="font-bold">Full blood count</p>
+              <p className="text-sm text-muted">Baraka Otieno, 34</p>
+              <div className="mt-4 text-sm">
+                <StepTracker current="in_analysis" orientation="vertical" />
+              </div>
+              <figcaption className="border-t border-line pt-2 text-xs text-muted">Example, synthetic data.</figcaption>
+            </figure>
           </div>
           <div>
             <h2 id="desk-title" className={H2}>
@@ -242,7 +249,25 @@ export default function Home({ searchParams }: PageProps<"/">) {
         </section>
 
         <Section id="roles" title="Who it helps" intro="Every role gets its own screen, opened on the question that role is asked most.">
-          <dl className={`${CARD} mt-8 grid gap-x-10 sm:grid-cols-2 sm:px-8 lg:grid-cols-3`}>
+          <div className="mt-8 grid gap-4 md:grid-cols-[1.25fr_1fr]">
+            {[
+              { src: labTechnician, label: "Lab", alt: "A lab technician in a white coat and gloves studies a sample tube.", at: "object-[30%_center]" },
+              { src: nurse, label: "Nurse", alt: "A nurse in a white uniform works at an ultrasound machine, in black and white.", at: "object-center" },
+            ].map((p) => (
+              <figure key={p.label} className="relative overflow-hidden rounded-3xl">
+                <Image src={p.src} alt={p.alt} placeholder="blur" sizes="(min-width: 768px) 50vw, 100vw" className={`h-64 w-full object-cover md:h-80 ${p.at}`} />
+                <figcaption className="absolute bottom-4 left-4 rounded-full bg-white px-4 py-1.5 text-sm font-bold text-[#10222a]">{p.label}</figcaption>
+              </figure>
+            ))}
+          </div>
+          <p className="mt-3 text-xs text-muted">
+            Photographs are illustrative; the people shown are not Nimmi users. Lab and nurse: Isaiah Maghanga,{" "}
+            <a href="https://commons.wikimedia.org/wiki/File:Lab_Technician.jpg" className="underline">Wikimedia</a>{" "}
+            <a href="https://commons.wikimedia.org/wiki/File:The_Nurse.jpg" className="underline">Commons</a>,{" "}
+            <a href="https://creativecommons.org/licenses/by-sa/4.0" className="underline">CC BY-SA 4.0</a>, cropped. Doctor and
+            patient: Klaus Nielsen, <a href="https://www.pexels.com/photo/cheerful-black-patient-talking-with-doctor-in-hallway-of-hospital-6303659/" className="underline">Pexels</a>.
+          </p>
+          <dl className={`${CARD} mt-6 grid gap-x-10 sm:grid-cols-2 sm:px-8 lg:grid-cols-3`}>
             {ROLES.map((r) => (
               <div key={r.role} className="border-b border-line py-5 last:border-0 sm:nth-last-[-n+2]:border-0 lg:nth-last-[-n+3]:border-0">
                 <dt className="text-lg font-bold">{r.role}</dt>
